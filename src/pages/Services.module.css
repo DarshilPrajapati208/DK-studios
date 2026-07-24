@@ -1,0 +1,185 @@
+.pageHeader {
+  padding: calc(var(--nav-height) + 4rem) 0 4rem;
+  text-align: center;
+  background: radial-gradient(circle at top center, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+}
+
+.title {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Services Grid */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 6rem;
+}
+
+.serviceIcon {
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.serviceTitle {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.serviceDesc {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.serviceFeatures {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+
+.serviceFeatures li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.serviceFeatures li::before {
+  content: '→';
+  color: var(--accent-primary);
+}
+
+/* How We Work Timeline */
+.timelineSection {
+  padding: var(--section-padding) 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(17, 24, 39, 0.6) 50%, transparent 100%);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  position: relative;
+  margin-top: 4rem;
+}
+
+.timelineStep {
+  position: relative;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+}
+
+.timelineStep:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-primary);
+}
+
+.stepNum {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.1);
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+.stepTitle {
+  font-size: 1.2rem;
+  margin: 1.5rem 0 1rem;
+  color: var(--text-main);
+  position: relative;
+  z-index: 1;
+}
+
+/* Pricing Section */
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.pricingCard {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.pricingCard.featured {
+  border-color: var(--accent-primary);
+  box-shadow: 0 10px 40px rgba(59, 130, 246, 0.15);
+  transform: scale(1.02);
+}
+
+.pricingCard.featured:hover {
+  transform: scale(1.02) translateY(-10px);
+}
+
+.priceTitle {
+  font-size: 1.2rem;
+  color: var(--accent-secondary);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.priceAmount {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.priceDesc {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  min-height: 48px;
+}
+
+.featuresList {
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+.featuresList li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.disclaimer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 3rem;
+  font-style: italic;
+}
+
+@media (max-width: 992px) {
+  .pricingCard.featured {
+    transform: none;
+  }
+  .pricingCard.featured:hover {
+    transform: translateY(-10px);
+  }
+}

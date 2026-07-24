@@ -1,0 +1,172 @@
+.heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  background-color: #02040a;
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+.parallaxContainer {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  /* Removed CSS transition for transform to allow requestAnimationFrame to handle it instantly and smoothly */
+}
+
+/* Edge Vignette */
+.vignette {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Nebula Layer / Cosmic Dust */
+.nebulaLayer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  animation: floatNebula 25s infinite ease-in-out alternate;
+}
+
+.nebula1 {
+  width: 70vw; height: 70vw;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+  top: -20%; left: -10%;
+}
+
+.nebula2 {
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+  bottom: -10%; right: -20%;
+  animation-delay: -7s;
+}
+
+.nebula3 {
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+  top: 20%; left: 40%;
+  animation-delay: -14s;
+}
+
+/* Instant Mouse Ambient Glow */
+.mouseAmbientGlow {
+  position: fixed;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+  border-radius: 50%;
+  pointer-events: none;
+  /* Bind directly to fast CSS variables updated in CustomCursor */
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  /* No transform transition to ensure instant follow */
+}
+
+@keyframes floatNebula {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(8%, 4%) scale(1.15); }
+}
+
+/* Stars Shared */
+.starsContainer {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+/* Distant Stars (Slow, tiny) */
+.distantStars {
+  z-index: 2;
+  animation: moveStars 200s linear infinite;
+  opacity: 0.5;
+  border-radius: 50%;
+}
+
+/* Mid Stars (Medium speed) */
+.midStars {
+  z-index: 3;
+  animation: moveStars 120s linear infinite;
+  opacity: 0.7;
+  border-radius: 50%;
+}
+
+/* Close Stars (Slightly faster, brighter) */
+.closeStars {
+  z-index: 4;
+  animation: moveStars 80s linear infinite;
+  opacity: 0.9;
+  border-radius: 50%;
+}
+
+@keyframes moveStars {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-1000px); }
+}
+
+/* Diverse Shooting Stars */
+.shootingStarsContainer {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 4;
+  transform: rotate(-35deg);
+}
+
+.shootingStar {
+  position: absolute;
+  border-radius: 999px;
+  animation: shoot linear infinite;
+  opacity: 0;
+}
+
+@keyframes shoot {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: var(--star-opacity); }
+  80% { opacity: var(--star-opacity); }
+  100% { transform: translateX(var(--travel-dist)); opacity: 0; }
+}
+
+/* Cinematic Scroll Fade */
+.scrollFade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40vh;
+  background: linear-gradient(to bottom, transparent, var(--bg-main) 90%);
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(var(--scroll-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--scroll-blur, 0px));
+}
+
+@media (max-width: 768px) {
+  .mouseAmbientGlow { display: none; }
+  .nebula { animation: none; }
+  .scrollFade { height: 25vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nebula { animation: none; }
+  .distantStars, .midStars, .closeStars { animation: none; }
+  .shootingStar { animation: none; display: none; }
+  .parallaxContainer { transform: none !important; }
+}

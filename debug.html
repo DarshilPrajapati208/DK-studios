@@ -1,0 +1,2045 @@
+<!DOCTYPE html><html lang="en"><head>
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dk-studios-cool</title>
+  <style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/index.css">:root {
+  --bg-main: #02040a;
+  --bg-card: rgba(13, 17, 26, 0.4);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  
+  --accent-primary: #06b6d4; /* Cyan */
+  --accent-secondary: #3b82f6; /* Blue */
+  --accent-tertiary: #8b5cf6; /* Purple */
+  
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-border-hover: rgba(6, 182, 212, 0.3);
+  --glass-blur: 16px;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+
+  /* Global fast-updating mouse tracking */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base App structure */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+/* Background Continuation */
+/* This makes sure the entire page has a very subtle ambient space feel even after scrolling past the hero */
+.app-container {
+  position: relative;
+  width: 100%;
+}
+
+.app-container::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(circle at center, rgba(6, 182, 212, 0.015) 0%, transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100px 100px, 100px 100px;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Continuous ambient glow following the mouse */
+.global-mouse-glow {
+  position: fixed;
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.025) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  /* Instant follow without transition */
+}
+
+@media (max-width: 768px) {
+  .global-mouse-glow { display: none; }
+  .app-container::before { background-image: none; }
+}
+
+/* Typography & Layout */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 8rem 0;
+  position: relative;
+}
+
+/* Utilities */
+.text-gradient-accent {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/Navbar.module.css">._navbar_1w1wx_1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 0;
+  z-index: 100;
+  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+._scrolled_1w1wx_12 {
+  padding: 1rem 0;
+  background: rgba(2, 4, 10, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+._navContainer_1w1wx_21 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+._logo_1w1wx_27 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+._logoText_1w1wx_36 {
+  color: var(--accent-primary);
+}
+
+._navLinks_1w1wx_40 {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+._navLinks_1w1wx_40 a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+._navLinks_1w1wx_40 a:hover {
+  color: var(--text-main);
+}
+
+._navLinks_1w1wx_40 a._active_1w1wx_61 {
+  color: var(--text-main);
+}
+
+._navLinks_1w1wx_40 a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--accent-primary);
+}
+
+._navLinks_1w1wx_40 a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+._navLinks_1w1wx_40 a._active_1w1wx_61::after {
+  transform: scaleX(1);
+}
+
+._mobileToggle_1w1wx_89 {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+._mobileMenu_1w1wx_98 {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: rgba(2, 4, 10, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+._mobileMenu_1w1wx_98._isOpen_1w1wx_113 {
+  max-height: 400px;
+  padding: 1.5rem 0;
+}
+
+._mobileNavLinks_1w1wx_118 {
+  list-style: none;
+  margin: 0;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+._mobileNavLinks_1w1wx_118 a {
+  display: block;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+._mobileNavLinks_1w1wx_118 a:hover,
+._mobileNavLinks_1w1wx_118 a._active_1w1wx_61 {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+  ._navLinks_1w1wx_40 {
+    display: none;
+  }
+  ._mobileToggle_1w1wx_89 {
+    display: block;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/Footer.module.css">._footer_1rxjd_1 {
+  position: relative;
+  background: var(--bg-main);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 6rem 0 2rem;
+  overflow: hidden;
+  margin-top: 4rem;
+}
+
+._footerGlow_1rxjd_10 {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 200px;
+  background: radial-gradient(ellipse at top, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+._footerGridBackground_1rxjd_21 {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center top;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 80%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+._footerContent_1rxjd_35 {
+  position: relative;
+  z-index: 10;
+}
+
+._footerTop_1rxjd_40 {
+  display: flex;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+._footerBrand_1rxjd_47 {
+  max-width: 350px;
+}
+
+._logo_1rxjd_51 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+._logoText_1rxjd_62 {
+  color: var(--accent-primary);
+}
+
+._brandDesc_1rxjd_66 {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+._footerLinksGroup_1rxjd_72 {
+  display: flex;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+._footerColumn_1rxjd_78 {
+  min-width: 150px;
+}
+
+._columnTitle_1rxjd_82 {
+  color: var(--text-main);
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+._linkList_1rxjd_89 {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+._linkList_1rxjd_89 a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+._linkList_1rxjd_89 a:hover {
+  color: var(--accent-primary);
+  transform: translateX(3px);
+}
+
+._contactLink_1rxjd_113 {
+  color: var(--text-main) !important;
+}
+
+._footerBottom_1rxjd_117 {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 992px) {
+  ._footerTop_1rxjd_40 {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  ._footer_1rxjd_1 {
+    padding: 4rem 0 2rem;
+  }
+  ._footerLinksGroup_1rxjd_72 {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/pages/Home.module.css">/* Hero Text Animation Sequences */
+._animateSeq1_1lvbd_2, ._animateSeq2_1lvbd_2, ._animateSeq3_1lvbd_2, ._animateSeq4_1lvbd_2, ._animateSeq5_1lvbd_2, ._animateSeq6_1lvbd_2 {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(10px);
+  animation: _smoothReveal_1lvbd_1 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+._animateSeq1_1lvbd_2 { animation-delay: 0.2s; }
+._animateSeq2_1lvbd_2 { animation-delay: 0.4s; }
+._animateSeq3_1lvbd_2 { animation-delay: 0.6s; }
+._animateSeq4_1lvbd_2 { animation-delay: 0.8s; }
+._animateSeq5_1lvbd_2 { animation-delay: 1.0s; }
+._animateSeq6_1lvbd_2 { animation-delay: 1.2s; }
+
+@keyframes _smoothReveal_1lvbd_1 {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+._pulseDot_1lvbd_24 {
+  color: var(--accent-primary);
+  animation: _pulse_1lvbd_24 2s infinite;
+}
+
+@keyframes _pulse_1lvbd_24 {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+._hero_1lvbd_34 {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+._heroContent_1lvbd_43 {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+._heroText_1lvbd_52 {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+._premiumBadge_1lvbd_57 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+._headline_1lvbd_71 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+._headlineLine_1lvbd_80 {
+  display: block;
+}
+
+._subtitle_1lvbd_84 {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+._heroButtons_1lvbd_92 {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* Floating Tech Badges */
+._techBadge_1lvbd_99 {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(13, 17, 26, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  animation: _float_1lvbd_1 6s ease-in-out infinite;
+  /* Bind to fast mouse parallax */
+  transform: translate(calc(var(--mouse-x, 0) * var(--parallax-factor, 0)), calc(var(--mouse-y, 0) * var(--parallax-factor, 0)));
+  transition: opacity 0.3s ease;
+}
+
+@keyframes _float_1lvbd_1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+._tech1_1lvbd_125 { top: 20%; left: 10%; --parallax-factor: -0.02; animation-delay: 0s; }
+._tech2_1lvbd_126 { top: 60%; left: 5%; --parallax-factor: -0.04; animation-delay: -1s; }
+._tech3_1lvbd_127 { bottom: 15%; left: 15%; --parallax-factor: -0.01; animation-delay: -2s; }
+._tech4_1lvbd_128 { top: 15%; right: 15%; --parallax-factor: -0.03; animation-delay: -3s; }
+._tech5_1lvbd_129 { top: 50%; right: 8%; --parallax-factor: -0.05; animation-delay: -4s; }
+._tech6_1lvbd_130 { bottom: 20%; right: 12%; --parallax-factor: -0.02; animation-delay: -5s; }
+
+
+/* About Section */
+._aboutSection_1lvbd_134 {
+  margin-top: -5rem;
+  position: relative;
+  z-index: 20;
+}
+
+._aboutGrid_1lvbd_140 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+._aboutStats_1lvbd_147 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+._statCard_1lvbd_153 {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: rgba(13, 17, 26, 0.7);
+}
+
+._statNumber_1lvbd_159 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+}
+
+._statLabel_1lvbd_167 {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+
+/* Services */
+._sectionHeader_1lvbd_176 {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+._sectionTitle_1lvbd_181 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+}
+
+._sectionSubtitle_1lvbd_187 {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+._servicesGrid_1lvbd_192 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+._servicePreviewCard_1lvbd_198, ._whyCard_1lvbd_198 {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+._servicePreviewCard_1lvbd_198:hover, ._whyCard_1lvbd_198:hover {
+  transform: translateY(-8px);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+._serviceIcon_1lvbd_210 {
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+}
+
+._serviceTitle_1lvbd_215 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+._serviceDesc_1lvbd_220 {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Home Projects Preview (Browser Window Style) */
+._projectsPreviewGrid_1lvbd_226 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+._projectPreviewCard_1lvbd_232 {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+._projectPreviewCard_1lvbd_232::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+._projectPreviewCard_1lvbd_232:hover {
+  transform: perspective(1000px) rotateX(2deg) translateY(-10px);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.8), 0 0 25px rgba(59, 130, 246, 0.2);
+}
+
+/* Browser Bar */
+._browserBar_1lvbd_261 {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+._browserDots_1lvbd_269 {
+  display: flex;
+  gap: 6px;
+}
+
+._dotRed_1lvbd_274, ._dotYellow_1lvbd_274, ._dotGreen_1lvbd_274 { width: 10px; height: 10px; border-radius: 50%; }
+._dotRed_1lvbd_274 { background-color: #ff5f56; }
+._dotYellow_1lvbd_274 { background-color: #ffbd2e; }
+._dotGreen_1lvbd_274 { background-color: #27c93f; }
+
+._browserUrl_1lvbd_279 {
+  margin-left: auto; margin-right: auto;
+  font-family: monospace; font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 1rem; border-radius: 10px;
+}
+
+._projectPreviewImage_1lvbd_287 {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+._projectPreviewImage_1lvbd_287 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+._projectPreviewCard_1lvbd_232:hover ._projectPreviewImage_1lvbd_287 img {
+  transform: scale(1.05);
+}
+
+._projectPreviewContent_1lvbd_305 {
+  padding: 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+._projectPreviewContent_1lvbd_305 h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+._projectPreviewContent_1lvbd_305 p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Tech Stack */
+._techStack_1lvbd_323 {
+  background: rgba(13, 17, 26, 0.4);
+  padding: 4rem 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+._techGrid_1lvbd_330 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
+}
+
+._techItem_1lvbd_337 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-muted);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+._techItem_1lvbd_337:hover {
+  color: var(--text-main);
+  transform: translateY(-5px);
+}
+
+
+/* Final Massive CTA Section */
+._finalCtaSection_1lvbd_353 {
+  padding: 8rem 0;
+}
+
+._ctaCard_1lvbd_357 {
+  text-align: center;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+  background: rgba(6, 182, 212, 0.05);
+  border-radius: 24px;
+}
+
+._ctaGlow_1lvbd_366 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: _pulseGlow_1lvbd_1 4s infinite alternate ease-in-out;
+}
+
+@keyframes _pulseGlow_1lvbd_1 {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+._ctaTitle_1lvbd_384 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-family: var(--font-display);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+}
+
+._ctaDesc_1lvbd_393 {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+._ctaButtons_1lvbd_402 {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 992px) {
+  ._aboutGrid_1lvbd_140 { grid-template-columns: 1fr; }
+  ._techBadge_1lvbd_99 { display: none; }
+}
+
+@media (max-width: 768px) {
+  ._heroButtons_1lvbd_92, ._ctaButtons_1lvbd_402 {
+    flex-direction: column;
+    width: 100%;
+  }
+  ._projectsPreviewGrid_1lvbd_226 {
+    grid-template-columns: 1fr;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/Button.module.css">._btn_pugd5_1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+._primary_pugd5_18 {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px var(--accent-glow);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+._primary_pugd5_18::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+._primary_pugd5_18:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 40px -5px rgba(6, 182, 212, 0.7);
+}
+
+._primary_pugd5_18:hover::before {
+  opacity: 1;
+}
+
+._outline_pugd5_44 {
+  background: rgba(2, 4, 10, 0.5);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: var(--glass-shadow);
+}
+
+._outline_pugd5_44::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, transparent 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+._outline_pugd5_44:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.3);
+}
+
+._outline_pugd5_44:hover::before {
+  opacity: 1;
+}
+
+._glass_pugd5_72 {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+._glass_pugd5_72:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px -10px rgba(255, 255, 255, 0.2);
+}
+
+._btn_pugd5_1:active {
+  transform: translateY(0) scale(0.98);
+}
+
+._btn_pugd5_1:hover ._icon_pugd5_91 {
+  transform: translateX(4px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/GlassCard.module.css">._card_553px_1 {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inner highlight for premium glass look */
+._card_553px_1::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 20px;
+  box-shadow: var(--glass-highlight);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Mouse hover tracking glow */
+._card_553px_1::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(59, 130, 246, 0.15), transparent 40%);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+._card_553px_1:hover::before {
+  opacity: 1;
+}
+
+._card_553px_1:hover {
+  transform: translateY(-12px) scale(1.01);
+  border-color: var(--glass-border-hover);
+  background: var(--bg-card-hover);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+._content_553px_51 {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/HeroBackground.module.css">._heroBackground_1giao_1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  background-color: #02040a;
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+._parallaxContainer_1giao_14 {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  /* Removed CSS transition for transform to allow requestAnimationFrame to handle it instantly and smoothly */
+}
+
+/* Edge Vignette */
+._vignette_1giao_24 {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Nebula Layer / Cosmic Dust */
+._nebulaLayer_1giao_33 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+._nebula_1giao_33 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  animation: _floatNebula_1giao_1 25s infinite ease-in-out alternate;
+}
+
+._nebula1_1giao_49 {
+  width: 70vw; height: 70vw;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+  top: -20%; left: -10%;
+}
+
+._nebula2_1giao_55 {
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+  bottom: -10%; right: -20%;
+  animation-delay: -7s;
+}
+
+._nebula3_1giao_62 {
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+  top: 20%; left: 40%;
+  animation-delay: -14s;
+}
+
+/* Instant Mouse Ambient Glow */
+._mouseAmbientGlow_1giao_70 {
+  position: fixed;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+  border-radius: 50%;
+  pointer-events: none;
+  /* Bind directly to fast CSS variables updated in CustomCursor */
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  /* No transform transition to ensure instant follow */
+}
+
+@keyframes _floatNebula_1giao_1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(8%, 4%) scale(1.15); }
+}
+
+/* Stars Shared */
+._starsContainer_1giao_91 {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+/* Distant Stars (Slow, tiny) */
+._distantStars_1giao_97 {
+  z-index: 2;
+  animation: _moveStars_1giao_1 200s linear infinite;
+  opacity: 0.5;
+  border-radius: 50%;
+}
+
+/* Mid Stars (Medium speed) */
+._midStars_1giao_105 {
+  z-index: 3;
+  animation: _moveStars_1giao_1 120s linear infinite;
+  opacity: 0.7;
+  border-radius: 50%;
+}
+
+/* Close Stars (Slightly faster, brighter) */
+._closeStars_1giao_113 {
+  z-index: 4;
+  animation: _moveStars_1giao_1 80s linear infinite;
+  opacity: 0.9;
+  border-radius: 50%;
+}
+
+@keyframes _moveStars_1giao_1 {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-1000px); }
+}
+
+/* Diverse Shooting Stars */
+._shootingStarsContainer_1giao_126 {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 4;
+  transform: rotate(-35deg);
+}
+
+._shootingStar_1giao_126 {
+  position: absolute;
+  border-radius: 999px;
+  animation: _shoot_1giao_126 linear infinite;
+  opacity: 0;
+}
+
+@keyframes _shoot_1giao_126 {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: var(--star-opacity); }
+  80% { opacity: var(--star-opacity); }
+  100% { transform: translateX(var(--travel-dist)); opacity: 0; }
+}
+
+/* Cinematic Scroll Fade */
+._scrollFade_1giao_148 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40vh;
+  background: linear-gradient(to bottom, transparent, var(--bg-main) 90%);
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(var(--scroll-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--scroll-blur, 0px));
+}
+
+@media (max-width: 768px) {
+  ._mouseAmbientGlow_1giao_70 { display: none; }
+  ._nebula_1giao_33 { animation: none; }
+  ._scrollFade_1giao_148 { height: 25vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._nebula_1giao_33 { animation: none; }
+  ._distantStars_1giao_97, ._midStars_1giao_105, ._closeStars_1giao_113 { animation: none; }
+  ._shootingStar_1giao_126 { animation: none; display: none; }
+  ._parallaxContainer_1giao_14 { transform: none !important; }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/pages/Services.module.css">._pageHeader_vank6_1 {
+  padding: calc(var(--nav-height) + 4rem) 0 4rem;
+  text-align: center;
+  background: radial-gradient(circle at top center, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+}
+
+._title_vank6_7 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+._subtitle_vank6_12 {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Services Grid */
+._servicesGrid_vank6_20 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 6rem;
+}
+
+._serviceIcon_vank6_27 {
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 12px;
+  display: inline-block;
+}
+
+._serviceTitle_vank6_36 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+._serviceDesc_vank6_41 {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+._serviceFeatures_vank6_46 {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+
+._serviceFeatures_vank6_46 li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+._serviceFeatures_vank6_46 li::before {
+  content: '→';
+  color: var(--accent-primary);
+}
+
+/* How We Work Timeline */
+._timelineSection_vank6_67 {
+  padding: var(--section-padding) 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(17, 24, 39, 0.6) 50%, transparent 100%);
+}
+
+._timeline_vank6_67 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  position: relative;
+  margin-top: 4rem;
+}
+
+._timelineStep_vank6_80 {
+  position: relative;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+}
+
+._timelineStep_vank6_80:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-primary);
+}
+
+._stepNum_vank6_95 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.1);
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+._stepTitle_vank6_105 {
+  font-size: 1.2rem;
+  margin: 1.5rem 0 1rem;
+  color: var(--text-main);
+  position: relative;
+  z-index: 1;
+}
+
+/* Pricing Section */
+._pricingGrid_vank6_114 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+._pricingCard_vank6_121 {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+._pricingCard_vank6_121._featured_vank6_126 {
+  border-color: var(--accent-primary);
+  box-shadow: 0 10px 40px rgba(59, 130, 246, 0.15);
+  transform: scale(1.02);
+}
+
+._pricingCard_vank6_121._featured_vank6_126:hover {
+  transform: scale(1.02) translateY(-10px);
+}
+
+._priceTitle_vank6_136 {
+  font-size: 1.2rem;
+  color: var(--accent-secondary);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+._priceAmount_vank6_143 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+._priceDesc_vank6_150 {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  min-height: 48px;
+}
+
+._featuresList_vank6_156 {
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+._featuresList_vank6_156 li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+._disclaimer_vank6_170 {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 3rem;
+  font-style: italic;
+}
+
+@media (max-width: 992px) {
+  ._pricingCard_vank6_121._featured_vank6_126 {
+    transform: none;
+  }
+  ._pricingCard_vank6_121._featured_vank6_126:hover {
+    transform: translateY(-10px);
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/pages/Portfolio.module.css">._header_nh5r7_1 {
+  text-align: center;
+  padding: 10rem 0 6rem;
+  background: radial-gradient(ellipse at top, rgba(6, 182, 212, 0.05) 0%, transparent 60%);
+}
+
+._title_nh5r7_7 {
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  font-family: var(--font-display);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+._subtitle_nh5r7_15 {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+._grid_nh5r7_23 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 6rem;
+}
+
+/* Base Browser Window Project Card */
+._projectCard_nh5r7_31 {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+._projectCard_nh5r7_31::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+/* Premium Hover effects (Very subtle tilt, shadow, and zoom) */
+._projectCard_nh5r7_31:hover {
+  transform: perspective(1000px) rotateX(2deg) translateY(-8px);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.8), 0 0 25px rgba(59, 130, 246, 0.2);
+}
+
+._browserBar_nh5r7_60 {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+._browserDots_nh5r7_68 {
+  display: flex;
+  gap: 6px;
+}
+
+._dot_nh5r7_73 { width: 10px; height: 10px; border-radius: 50%; }
+._red_nh5r7_74 { background-color: #ff5f56; }
+._yellow_nh5r7_75 { background-color: #ffbd2e; }
+._green_nh5r7_76 { background-color: #27c93f; }
+
+._browserUrl_nh5r7_78 {
+  margin-left: auto; margin-right: auto;
+  font-family: monospace; font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 1rem; border-radius: 10px;
+}
+
+._imageWrapper_nh5r7_86 {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+._projectImage_nh5r7_93 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+._projectCard_nh5r7_31:hover ._projectImage_nh5r7_93 {
+  transform: scale(1.05);
+}
+
+._content_nh5r7_104 {
+  padding: 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+._projectTitle_nh5r7_111 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+._projectDesc_nh5r7_117 {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+._tags_nh5r7_125 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+._tag_nh5r7_125 {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  color: var(--accent-primary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+._links_nh5r7_143 {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Featured Section */
+._featuredSection_nh5r7_150 {
+  margin-bottom: 6rem;
+}
+
+._featuredSectionTitle_nh5r7_154 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+._featuredCard_nh5r7_165 {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+._featuredCard_nh5r7_165:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 30px rgba(6, 182, 212, 0.15);
+}
+
+._featuredContent_nh5r7_182 {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+._featuredContent_nh5r7_182 h3 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+}
+
+._featuredImageWrapper_nh5r7_195 {
+  border-left: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+._featuredImage_nh5r7_195 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+._featuredCard_nh5r7_165:hover ._featuredImage_nh5r7_195 {
+  transform: scale(1.03);
+}
+
+._githubSection_nh5r7_214 {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: rgba(13, 17, 26, 0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  margin-top: 2rem;
+}
+
+@media (max-width: 992px) {
+  ._featuredCard_nh5r7_165 {
+    grid-template-columns: 1fr;
+  }
+  ._featuredImageWrapper_nh5r7_195 {
+    border-left: none;
+    border-top: 1px solid var(--glass-border);
+  }
+}
+
+@media (max-width: 768px) {
+  ._grid_nh5r7_23 {
+    grid-template-columns: 1fr;
+  }
+  ._featuredContent_nh5r7_182 {
+    padding: 2rem;
+  }
+  ._featuredContent_nh5r7_182 h3 {
+    font-size: 2rem;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/pages/Contact.module.css">._pageHeader_1evzc_1 {
+  padding: calc(var(--nav-height) + 4rem) 0 4rem;
+  text-align: center;
+  background: radial-gradient(circle at top center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+}
+
+._title_1evzc_7 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+._subtitle_1evzc_12 {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Contact Grid */
+._contactGrid_1evzc_20 {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+}
+
+/* Support Options */
+._supportCards_1evzc_27 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+._supportCard_1evzc_27 {
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  cursor: pointer;
+  border-color: var(--glass-border);
+  transition: all 0.3s;
+}
+
+._supportCard_1evzc_27:hover, ._supportCard_1evzc_27._selected_1evzc_43 {
+  border-color: var(--accent-primary);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+._supportIcon_1evzc_48 {
+  color: var(--accent-primary);
+}
+
+._supportTitle_1evzc_52 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  color: var(--text-main);
+}
+
+._supportDesc_1evzc_58 {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Form Styles */
+._contactForm_1evzc_64 {
+  background: var(--bg-card);
+  padding: 3rem;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+._formGrid_1evzc_72 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+._formGroup_1evzc_78 {
+  margin-bottom: 1.5rem;
+}
+
+._formGroup_1evzc_78._fullWidth_1evzc_82 {
+  grid-column: 1 / -1;
+}
+
+._label_1evzc_86 {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+._input_1evzc_93, ._textarea_1evzc_93, ._select_1evzc_43 {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+._textarea_1evzc_93 {
+  min-height: 150px;
+  resize: vertical;
+}
+
+._select_1evzc_43 {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%239ca3af%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem top 50%;
+  background-size: 0.65rem auto;
+}
+
+._select_1evzc_43 option {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+._input_1evzc_93:focus, ._textarea_1evzc_93:focus, ._select_1evzc_43:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+._input_1evzc_93._error_1evzc_130, ._textarea_1evzc_93._error_1evzc_130, ._select_1evzc_43._error_1evzc_130 {
+  border-color: #ef4444;
+}
+
+._errorMsg_1evzc_134 {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  display: block;
+}
+
+/* Status Messages */
+._statusMessage_1evzc_142 {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  animation: _fadeIn_1evzc_1 0.3s ease;
+}
+
+._statusSuccess_1evzc_152 {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+._statusError_1evzc_158 {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+/* FAQ Section */
+._faqSection_1evzc_165 {
+  padding: var(--section-padding) 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+._faqItem_1evzc_171 {
+  margin-bottom: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+._faqItem_1evzc_171:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+._faqQuestion_1evzc_184 {
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+._faqIcon_1evzc_199 {
+  color: var(--accent-primary);
+  transition: transform 0.3s ease;
+}
+
+._faqIcon_1evzc_199._open_1evzc_204 {
+  transform: rotate(180deg);
+}
+
+._faqAnswer_1evzc_208 {
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  color: var(--text-muted);
+}
+
+._faqAnswer_1evzc_208._open_1evzc_204 {
+  max-height: 200px;
+  padding: 0 1.5rem 1.5rem;
+}
+
+@media (max-width: 992px) {
+  ._contactGrid_1evzc_20 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  ._formGrid_1evzc_72 {
+    grid-template-columns: 1fr;
+  }
+  ._contactForm_1evzc_64 {
+    padding: 1.5rem;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/CustomCursor.module.css">._cursorDot_1r08k_1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  margin: -3px 0 0 -3px; /* Center offset */
+}
+
+._cursorFollower_1r08k_15 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  margin: -20px 0 0 -20px; /* Center offset */
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, margin 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+._hovering_1r08k_33 {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background-color: rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+}
+</style><style type="text/css" data-vite-dev-id="D:/Darshil files/fill come/DK STUDIOS COOL/src/components/IntroAnimation.module.css">._introContainer_ozx9g_1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #02040a;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+._introContainer_ozx9g_1._exiting_ozx9g_16 {
+  opacity: 0;
+  transform: scale(1.1); /* Cinematic fly-through effect */
+  pointer-events: none;
+}
+
+/* Deep Space Background */
+._spaceBackground_ozx9g_23 {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, #02040a 60%);
+  z-index: 1;
+}
+
+/* Shooting Stars Container */
+._starsContainer_ozx9g_31 {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  transform: rotate(-45deg); /* Diagonal movement */
+}
+
+._star_ozx9g_31 {
+  position: absolute;
+  background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(6,182,212,0.8) 50%, transparent 100%);
+  border-radius: 999px;
+  filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.8));
+  animation: _shoot_ozx9g_1 linear infinite;
+  opacity: 0;
+}
+
+@keyframes _shoot_ozx9g_1 {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--star-opacity);
+  }
+  90% {
+    opacity: var(--star-opacity);
+  }
+  100% {
+    transform: translateX(var(--travel-dist));
+    opacity: 0;
+  }
+}
+
+/* Logo Sequence */
+._logoWrapper_ozx9g_65 {
+  position: relative;
+  z-index: 10;
+  width: clamp(200px, 30vw, 400px);
+  aspect-ratio: 2/1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+._svgLogo_ozx9g_75 {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+._logoPath_ozx9g_81 {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 2;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.8));
+  animation: 
+    _drawOutline_ozx9g_1 2s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    _solidify_ozx9g_1 0.5s ease 2.5s forwards;
+}
+
+/* The light sweep effect overlay */
+._lightSweep_ozx9g_94 {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 40%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(6, 182, 212, 0.4) 60%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  filter: blur(5px);
+  mix-blend-mode: overlay;
+  animation: _sweep_ozx9g_1 1.5s cubic-bezier(0.4, 0, 0.2, 1) 2s forwards;
+  z-index: 11;
+  pointer-events: none;
+}
+
+@keyframes _drawOutline_ozx9g_1 {
+  0% { stroke-dashoffset: 1000; opacity: 0; }
+  10% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes _sweep_ozx9g_1 {
+  0% { left: -100%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 200%; opacity: 0; }
+}
+
+@keyframes _solidify_ozx9g_1 {
+  0% { fill: transparent; stroke-width: 2; }
+  100% { fill: #ffffff; stroke-width: 0; filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.6)); }
+}
+
+/* Skip Button */
+._skipBtn_ozx9g_134 {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: _fadeIn_ozx9g_1 0.5s ease 1s forwards;
+}
+
+._skipBtn_ozx9g_134:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes _fadeIn_ozx9g_1 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  ._star_ozx9g_31 { animation: none; display: none; }
+  ._logoPath_ozx9g_81 { animation: none; stroke-dashoffset: 0; fill: #ffffff; }
+  ._lightSweep_ozx9g_94 { animation: none; display: none; }
+  ._introContainer_ozx9g_1 { transition: opacity 0.3s ease; transform: none; }
+  ._introContainer_ozx9g_1._exiting_ozx9g_16 { transform: none; }
+}
+</style></head>
+  <body>
+    <div id="root"><div class="app-container"><div class="_introContainer_ozx9g_1 "><div class="_spaceBackground_ozx9g_23"></div><div class="_starsContainer_ozx9g_31"><div class="_star_ozx9g_31" style="top: 2.67939%; left: 77.5068%; width: 80.2153px; height: 1.56363px; animation-duration: 5.35363s; animation-delay: 1.12688s; --star-opacity: 0.40843997792992903; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 88.1053%; left: 40.8107%; width: 188.507px; height: 2.00923px; animation-duration: 3.79889s; animation-delay: 1.37966s; --star-opacity: 0.576600181332995; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 71.9907%; left: 12.5127%; width: 80.1934px; height: 1.40134px; animation-duration: 2.4155s; animation-delay: 2.56639s; --star-opacity: 0.27245090035715097; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 8.38289%; left: 95.0169%; width: 182.466px; height: 1.83796px; animation-duration: 5.25611s; animation-delay: 1.39939s; --star-opacity: 0.5145854322357477; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 0.258008%; left: 26.2955%; width: 131.045px; height: 2.16068px; animation-duration: 3.39495s; animation-delay: 0.74731s; --star-opacity: 0.632189274862544; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 87.7351%; left: 16.0946%; width: 97.1564px; height: 2.44863px; animation-duration: 2.20183s; animation-delay: 0.0702948s; --star-opacity: 0.4920535608748532; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 0.550068%; left: 75.6045%; width: 154.97px; height: 1.41166px; animation-duration: 5.87311s; animation-delay: 0.473533s; --star-opacity: 0.32749825782692843; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 75.4206%; left: 93.5002%; width: 102.713px; height: 2.08416px; animation-duration: 4.95571s; animation-delay: 1.4591s; --star-opacity: 0.5624276379327668; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 29.5818%; left: 86.9474%; width: 112.404px; height: 2.9744px; animation-duration: 3.12581s; animation-delay: 0.196077s; --star-opacity: 0.622618149563735; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 26.6792%; left: 78.1567%; width: 110.828px; height: 1.40456px; animation-duration: 5.21039s; animation-delay: 2.08097s; --star-opacity: 0.6972141902017057; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 58.8144%; left: 44.222%; width: 99.6079px; height: 2.49572px; animation-duration: 3.53769s; animation-delay: 0.910637s; --star-opacity: 0.6800419974511536; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 38.0869%; left: 4.65713%; width: 124.547px; height: 1.13603px; animation-duration: 2.67943s; animation-delay: 0.829148s; --star-opacity: 0.7031706548661194; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 86.3996%; left: 8.70588%; width: 62.5708px; height: 2.89005px; animation-duration: 5.31544s; animation-delay: 0.97542s; --star-opacity: 0.23212790130579491; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 51.192%; left: 55.3206%; width: 163.633px; height: 1.67738px; animation-duration: 4.42604s; animation-delay: 1.35016s; --star-opacity: 0.7620542311225182; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 23.3913%; left: 28.4098%; width: 166.518px; height: 2.60212px; animation-duration: 3.01547s; animation-delay: 2.18067s; --star-opacity: 0.3702198898759451; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 88.0047%; left: 56.358%; width: 54.654px; height: 1.46927px; animation-duration: 2.66823s; animation-delay: 0.776564s; --star-opacity: 0.4190679499375718; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 97.1236%; left: 86.4249%; width: 102.738px; height: 1.50749px; animation-duration: 2.70907s; animation-delay: 2.85016s; --star-opacity: 0.7181440515360131; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 50.6238%; left: 47.2564%; width: 52.0203px; height: 1.25017px; animation-duration: 2.59367s; animation-delay: 1.23486s; --star-opacity: 0.712056954315825; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 41.6431%; left: 13.8978%; width: 61.8944px; height: 1.68196px; animation-duration: 2.94586s; animation-delay: 2.8036s; --star-opacity: 0.22114199783171168; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 87.5405%; left: 47.7987%; width: 58.0684px; height: 2.11646px; animation-duration: 3.61274s; animation-delay: 2.89525s; --star-opacity: 0.6416704941446956; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 87.124%; left: 64.6957%; width: 100.688px; height: 2.15573px; animation-duration: 4.93635s; animation-delay: 0.974487s; --star-opacity: 0.5176394782001845; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 79.9808%; left: 58.1966%; width: 112.474px; height: 2.45312px; animation-duration: 5.3173s; animation-delay: 1.63856s; --star-opacity: 0.2048248253426464; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 72.4198%; left: 78.5099%; width: 99.3499px; height: 1.80002px; animation-duration: 5.72723s; animation-delay: 0.0574875s; --star-opacity: 0.3449595722790038; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 94.9247%; left: 59.6159%; width: 93.6868px; height: 1.40282px; animation-duration: 3.24797s; animation-delay: 1.97714s; --star-opacity: 0.4720722168579987; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 93.0074%; left: 47.3645%; width: 154.329px; height: 2.69088px; animation-duration: 3.71297s; animation-delay: 1.02013s; --star-opacity: 0.5575925637035815; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 66.8211%; left: 9.86768%; width: 129.403px; height: 1.05363px; animation-duration: 3.69539s; animation-delay: 0.500153s; --star-opacity: 0.7272319709228587; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 86.032%; left: 23.3336%; width: 106.502px; height: 1.94563px; animation-duration: 2.6556s; animation-delay: 2.71647s; --star-opacity: 0.44286077298599885; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 40.2093%; left: 29.2768%; width: 158.753px; height: 1.21981px; animation-duration: 4.70696s; animation-delay: 2.34277s; --star-opacity: 0.674307423518018; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 65.7419%; left: 72.3293%; width: 116.988px; height: 1.90845px; animation-duration: 5.19817s; animation-delay: 2.787s; --star-opacity: 0.5409784853997648; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 13.273%; left: 22.8889%; width: 148.405px; height: 1.34598px; animation-duration: 4.57907s; animation-delay: 1.56453s; --star-opacity: 0.2516058645526142; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 67.9874%; left: 14.3858%; width: 98.4482px; height: 1.63119px; animation-duration: 2.74348s; animation-delay: 1.28598s; --star-opacity: 0.4980795447346141; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 86.2247%; left: 45.0256%; width: 136.39px; height: 2.9027px; animation-duration: 2.81561s; animation-delay: 1.25907s; --star-opacity: 0.7641072926043562; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 40.2997%; left: 49.356%; width: 86.9959px; height: 2.70992px; animation-duration: 5.50284s; animation-delay: 1.31844s; --star-opacity: 0.6448549524723433; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 10.4319%; left: 28.1848%; width: 73.834px; height: 2.20281px; animation-duration: 4.68289s; animation-delay: 1.00138s; --star-opacity: 0.2905398691964577; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 56.6508%; left: 44.7972%; width: 176.55px; height: 1.59974px; animation-duration: 4.69193s; animation-delay: 0.882057s; --star-opacity: 0.7426836338613492; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 51.6907%; left: 50.4138%; width: 71.6921px; height: 2.43867px; animation-duration: 3.07293s; animation-delay: 2.26366s; --star-opacity: 0.443038720383963; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 91.2288%; left: 34.6795%; width: 150.71px; height: 1.00383px; animation-duration: 3.75662s; animation-delay: 0.37152s; --star-opacity: 0.7522243312442345; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 33.5778%; left: 2.7312%; width: 86.4832px; height: 2.04687px; animation-duration: 3.36421s; animation-delay: 2.55685s; --star-opacity: 0.3615445159235453; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 28.5638%; left: 23.0014%; width: 140.795px; height: 1.79343px; animation-duration: 4.61767s; animation-delay: 1.56711s; --star-opacity: 0.31129349989226573; --travel-dist: 100vw;"></div><div class="_star_ozx9g_31" style="top: 36.7333%; left: 61.5376%; width: 60.5347px; height: 1.42786px; animation-duration: 4.50748s; animation-delay: 0.97729s; --star-opacity: 0.21423417241063178; --travel-dist: 100vw;"></div></div><div class="_logoWrapper_ozx9g_65"><div class="_lightSweep_ozx9g_94"></div><svg viewBox="0 0 200 100" class="_svgLogo_ozx9g_75" preserveAspectRatio="xMidYMid meet"><path d="M 40 20 L 70 20 C 95 20 95 80 70 80 L 40 80 Z M 55 35 L 55 65 L 65 65 C 75 65 75 35 65 35 Z" class="_logoPath_ozx9g_81" fill-rule="evenodd"></path><path d="M 110 20 L 125 20 L 125 45 L 150 20 L 165 20 L 135 50 L 170 80 L 150 80 L 125 55 L 125 80 L 110 80 Z" class="_logoPath_ozx9g_81"></path></svg></div><button class="_skipBtn_ozx9g_134">Skip Intro</button></div><div class="global-mouse-glow"></div><div class="_cursorDot_1r08k_1" style="transform: translate3d(0px, 0px, 0px);"></div><div class="_cursorFollower_1r08k_15 " style="transform: translate3d(0px, 0px, 0px);"></div><div style="opacity: 0; transition: opacity 0.8s; pointer-events: none;"><nav class="_navbar_1w1wx_1 "><div class="container _navContainer_1w1wx_21"><a class="_logo_1w1wx_27" href="/" data-discover="true"><span class="_logoText_1w1wx_36">DK</span> Studio</a><ul class="_navLinks_1w1wx_40"><li><a aria-current="page" class="_active_1w1wx_61" href="/" data-discover="true">Home</a></li><li><a class="" href="/services" data-discover="true">Services</a></li><li><a class="" href="/portfolio" data-discover="true">Portfolio</a></li><li><a class="" href="/contact" data-discover="true">Contact</a></li></ul><button class="_mobileToggle_1w1wx_89" aria-label="Toggle menu"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div><div class="_mobileMenu_1w1wx_98 "><ul class="_mobileNavLinks_1w1wx_118"><li><a aria-current="page" class="_active_1w1wx_61" href="/" data-discover="true">Home</a></li><li><a class="" href="/services" data-discover="true">Services</a></li><li><a class="" href="/portfolio" data-discover="true">Portfolio</a></li><li><a class="" href="/contact" data-discover="true">Contact</a></li></ul></div></nav><main class="main-content "><div><section class="_hero_1lvbd_34"><div class="_heroBackground_1giao_1"><div class="_vignette_1giao_24"></div><div class="_parallaxContainer_1giao_14" style="opacity: 1; transform: translate3d(0px, 0px, 0px);"><div class="_nebulaLayer_1giao_33"><div class="_nebula_1giao_33 _nebula1_1giao_49"></div><div class="_nebula_1giao_33 _nebula2_1giao_55"></div><div class="_nebula_1giao_33 _nebula3_1giao_62"></div></div><div class="_starsContainer_1giao_91"><div class="_distantStars_1giao_97" style="width: 1px; height: 1px; box-shadow: rgba(255, 255, 255, 0.2) 1154px 639px, rgba(255, 255, 255, 0.2) 255px 1168px, rgba(255, 255, 255, 0.2) 1137px 435px, rgba(255, 255, 255, 0.2) 1760px 944px, rgba(255, 255, 255, 0.2) 409px 706px, rgba(255, 255, 255, 0.2) 740px 253px, rgba(255, 255, 255, 0.2) 364px 733px, rgba(255, 255, 255, 0.2) 1400px 884px, rgba(255, 255, 255, 0.2) 484px 1968px, rgba(255, 255, 255, 0.2) 1262px 1561px, rgba(255, 255, 255, 0.2) 342px 1217px, rgba(255, 255, 255, 0.2) 1471px 45px, rgba(255, 255, 255, 0.2) 87px 245px, rgba(255, 255, 255, 0.2) 648px 272px, rgba(255, 255, 255, 0.2) 1005px 252px, rgba(255, 255, 255, 0.2) 1127px 523px, rgba(255, 255, 255, 0.2) 1454px 429px, rgba(255, 255, 255, 0.2) 837px 1066px, rgba(255, 255, 255, 0.2) 1673px 922px, rgba(255, 255, 255, 0.2) 1645px 375px, rgba(255, 255, 255, 0.2) 544px 1053px, rgba(255, 255, 255, 0.2) 123px 350px, rgba(255, 255, 255, 0.2) 1818px 860px, rgba(255, 255, 255, 0.2) 222px 1876px, rgba(255, 255, 255, 0.2) 1740px 896px, rgba(255, 255, 255, 0.2) 75px 1065px, rgba(255, 255, 255, 0.2) 1419px 988px, rgba(255, 255, 255, 0.2) 1853px 554px, rgba(255, 255, 255, 0.2) 313px 1843px, rgba(255, 255, 255, 0.2) 1851px 1711px, rgba(255, 255, 255, 0.2) 45px 281px, rgba(255, 255, 255, 0.2) 1122px 486px, rgba(255, 255, 255, 0.2) 791px 386px, rgba(255, 255, 255, 0.2) 1996px 230px, rgba(255, 255, 255, 0.2) 1540px 224px, rgba(255, 255, 255, 0.2) 1622px 49px, rgba(255, 255, 255, 0.2) 529px 268px, rgba(255, 255, 255, 0.2) 97px 137px, rgba(255, 255, 255, 0.2) 1048px 331px, rgba(255, 255, 255, 0.2) 82px 797px, rgba(255, 255, 255, 0.2) 1754px 1028px, rgba(255, 255, 255, 0.2) 1284px 800px, rgba(255, 255, 255, 0.2) 1718px 168px, rgba(255, 255, 255, 0.2) 411px 76px, rgba(255, 255, 255, 0.2) 1005px 646px, rgba(255, 255, 255, 0.2) 644px 1800px, rgba(255, 255, 255, 0.2) 357px 1902px, rgba(255, 255, 255, 0.2) 1247px 614px, rgba(255, 255, 255, 0.2) 1291px 1828px, rgba(255, 255, 255, 0.2) 1625px 790px, rgba(255, 255, 255, 0.2) 243px 1049px, rgba(255, 255, 255, 0.2) 204px 1877px, rgba(255, 255, 255, 0.2) 1273px 574px, rgba(255, 255, 255, 0.2) 1913px 725px, rgba(255, 255, 255, 0.2) 32px 1705px, rgba(255, 255, 255, 0.2) 1139px 698px, rgba(255, 255, 255, 0.2) 1036px 1507px, rgba(255, 255, 255, 0.2) 1577px 765px, rgba(255, 255, 255, 0.2) 499px 1218px, rgba(255, 255, 255, 0.2) 1590px 1201px, rgba(255, 255, 255, 0.2) 803px 153px, rgba(255, 255, 255, 0.2) 1454px 1178px, rgba(255, 255, 255, 0.2) 1564px 357px, rgba(255, 255, 255, 0.2) 181px 1095px, rgba(255, 255, 255, 0.2) 301px 148px, rgba(255, 255, 255, 0.2) 923px 685px, rgba(255, 255, 255, 0.2) 179px 3px, rgba(255, 255, 255, 0.2) 782px 1445px, rgba(255, 255, 255, 0.2) 201px 761px, rgba(255, 255, 255, 0.2) 1631px 1021px, rgba(255, 255, 255, 0.2) 1734px 476px, rgba(255, 255, 255, 0.2) 684px 621px, rgba(255, 255, 255, 0.2) 526px 1431px, rgba(255, 255, 255, 0.2) 1575px 1135px, rgba(255, 255, 255, 0.2) 371px 439px, rgba(255, 255, 255, 0.2) 445px 1991px, rgba(255, 255, 255, 0.2) 1818px 1056px, rgba(255, 255, 255, 0.2) 1880px 1734px, rgba(255, 255, 255, 0.2) 462px 1535px, rgba(255, 255, 255, 0.2) 628px 144px, rgba(255, 255, 255, 0.2) 437px 1830px, rgba(255, 255, 255, 0.2) 1px 1766px, rgba(255, 255, 255, 0.2) 1897px 1228px, rgba(255, 255, 255, 0.2) 170px 1121px, rgba(255, 255, 255, 0.2) 1929px 1430px, rgba(255, 255, 255, 0.2) 1257px 495px, rgba(255, 255, 255, 0.2) 467px 1371px, rgba(255, 255, 255, 0.2) 67px 725px, rgba(255, 255, 255, 0.2) 1567px 191px, rgba(255, 255, 255, 0.2) 1976px 569px, rgba(255, 255, 255, 0.2) 1631px 1344px, rgba(255, 255, 255, 0.2) 1096px 555px, rgba(255, 255, 255, 0.2) 376px 161px, rgba(255, 255, 255, 0.2) 1953px 99px, rgba(255, 255, 255, 0.2) 78px 1244px, rgba(255, 255, 255, 0.2) 1461px 547px, rgba(255, 255, 255, 0.2) 622px 1236px, rgba(255, 255, 255, 0.2) 938px 1475px, rgba(255, 255, 255, 0.2) 1787px 1859px, rgba(255, 255, 255, 0.2) 499px 750px, rgba(255, 255, 255, 0.2) 1978px 1638px, rgba(255, 255, 255, 0.2) 817px 1496px, rgba(255, 255, 255, 0.2) 131px 671px, rgba(255, 255, 255, 0.2) 1306px 1222px, rgba(255, 255, 255, 0.2) 1583px 1962px, rgba(255, 255, 255, 0.2) 1306px 116px, rgba(255, 255, 255, 0.2) 918px 217px, rgba(255, 255, 255, 0.2) 1536px 1042px, rgba(255, 255, 255, 0.2) 1112px 612px, rgba(255, 255, 255, 0.2) 1123px 1576px, rgba(255, 255, 255, 0.2) 97px 869px, rgba(255, 255, 255, 0.2) 402px 730px, rgba(255, 255, 255, 0.2) 1877px 1985px, rgba(255, 255, 255, 0.2) 1719px 1636px, rgba(255, 255, 255, 0.2) 37px 1558px, rgba(255, 255, 255, 0.2) 798px 1422px, rgba(255, 255, 255, 0.2) 1663px 378px, rgba(255, 255, 255, 0.2) 1691px 1674px, rgba(255, 255, 255, 0.2) 1176px 1641px, rgba(255, 255, 255, 0.2) 1337px 1652px, rgba(255, 255, 255, 0.2) 759px 280px, rgba(255, 255, 255, 0.2) 1145px 716px, rgba(255, 255, 255, 0.2) 1381px 1605px, rgba(255, 255, 255, 0.2) 1135px 986px, rgba(255, 255, 255, 0.2) 337px 484px, rgba(255, 255, 255, 0.2) 1086px 640px, rgba(255, 255, 255, 0.2) 44px 346px, rgba(255, 255, 255, 0.2) 1208px 841px, rgba(255, 255, 255, 0.2) 1857px 717px, rgba(255, 255, 255, 0.2) 1810px 1390px, rgba(255, 255, 255, 0.2) 1707px 1038px, rgba(255, 255, 255, 0.2) 1205px 1717px, rgba(255, 255, 255, 0.2) 392px 1837px, rgba(255, 255, 255, 0.2) 831px 1973px, rgba(255, 255, 255, 0.2) 793px 452px, rgba(255, 255, 255, 0.2) 435px 174px, rgba(255, 255, 255, 0.2) 416px 339px, rgba(255, 255, 255, 0.2) 1685px 332px, rgba(255, 255, 255, 0.2) 1869px 1120px, rgba(255, 255, 255, 0.2) 1663px 1333px, rgba(255, 255, 255, 0.2) 1518px 249px, rgba(255, 255, 255, 0.2) 1612px 444px, rgba(255, 255, 255, 0.2) 1514px 69px, rgba(255, 255, 255, 0.2) 1726px 1039px, rgba(255, 255, 255, 0.2) 832px 117px, rgba(255, 255, 255, 0.2) 1142px 1323px, rgba(255, 255, 255, 0.2) 1610px 59px, rgba(255, 255, 255, 0.2) 1086px 76px, rgba(255, 255, 255, 0.2) 775px 1514px, rgba(255, 255, 255, 0.2) 1900px 727px, rgba(255, 255, 255, 0.2) 1236px 565px, rgba(255, 255, 255, 0.2) 1891px 182px, rgba(255, 255, 255, 0.2) 17px 1024px, rgba(255, 255, 255, 0.2) 1468px 25px, rgba(255, 255, 255, 0.2) 748px 1878px, rgba(255, 255, 255, 0.2) 701px 357px, rgba(255, 255, 255, 0.2) 1809px 1561px, rgba(255, 255, 255, 0.2) 1481px 636px, rgba(255, 255, 255, 0.2) 1277px 1638px, rgba(255, 255, 255, 0.2) 505px 1742px, rgba(255, 255, 255, 0.2) 290px 1578px, rgba(255, 255, 255, 0.2) 1735px 1216px, rgba(255, 255, 255, 0.2) 1440px 264px, rgba(255, 255, 255, 0.2) 975px 114px, rgba(255, 255, 255, 0.2) 1061px 1354px, rgba(255, 255, 255, 0.2) 901px 546px, rgba(255, 255, 255, 0.2) 731px 1566px, rgba(255, 255, 255, 0.2) 1735px 603px, rgba(255, 255, 255, 0.2) 1491px 985px, rgba(255, 255, 255, 0.2) 1434px 1393px, rgba(255, 255, 255, 0.2) 1565px 1746px, rgba(255, 255, 255, 0.2) 889px 595px, rgba(255, 255, 255, 0.2) 494px 918px, rgba(255, 255, 255, 0.2) 1103px 1377px, rgba(255, 255, 255, 0.2) 16px 608px, rgba(255, 255, 255, 0.2) 1272px 1901px, rgba(255, 255, 255, 0.2) 1854px 146px, rgba(255, 255, 255, 0.2) 1723px 1601px, rgba(255, 255, 255, 0.2) 185px 1181px, rgba(255, 255, 255, 0.2) 445px 1956px, rgba(255, 255, 255, 0.2) 1494px 694px, rgba(255, 255, 255, 0.2) 1658px 228px, rgba(255, 255, 255, 0.2) 653px 865px, rgba(255, 255, 255, 0.2) 514px 881px, rgba(255, 255, 255, 0.2) 632px 1478px, rgba(255, 255, 255, 0.2) 691px 1025px, rgba(255, 255, 255, 0.2) 983px 413px, rgba(255, 255, 255, 0.2) 1431px 262px, rgba(255, 255, 255, 0.2) 220px 475px, rgba(255, 255, 255, 0.2) 1935px 1037px, rgba(255, 255, 255, 0.2) 780px 575px, rgba(255, 255, 255, 0.2) 305px 324px, rgba(255, 255, 255, 0.2) 73px 1256px, rgba(255, 255, 255, 0.2) 1787px 663px, rgba(255, 255, 255, 0.2) 1489px 276px, rgba(255, 255, 255, 0.2) 1615px 243px, rgba(255, 255, 255, 0.2) 85px 747px, rgba(255, 255, 255, 0.2) 225px 1063px, rgba(255, 255, 255, 0.2) 1384px 1607px, rgba(255, 255, 255, 0.2) 1977px 608px, rgba(255, 255, 255, 0.2) 1605px 461px, rgba(255, 255, 255, 0.2) 1507px 1405px, rgba(255, 255, 255, 0.2) 1359px 950px, rgba(255, 255, 255, 0.2) 1680px 561px, rgba(255, 255, 255, 0.2) 294px 1279px, rgba(255, 255, 255, 0.2) 1884px 913px, rgba(255, 255, 255, 0.2) 1507px 883px, rgba(255, 255, 255, 0.2) 1984px 1013px, rgba(255, 255, 255, 0.2) 1753px 1516px, rgba(255, 255, 255, 0.2) 316px 1964px, rgba(255, 255, 255, 0.2) 364px 379px, rgba(255, 255, 255, 0.2) 1180px 422px, rgba(255, 255, 255, 0.2) 1253px 902px, rgba(255, 255, 255, 0.2) 441px 1175px, rgba(255, 255, 255, 0.2) 410px 1804px, rgba(255, 255, 255, 0.2) 1279px 314px, rgba(255, 255, 255, 0.2) 927px 430px, rgba(255, 255, 255, 0.2) 1768px 1182px, rgba(255, 255, 255, 0.2) 1598px 807px, rgba(255, 255, 255, 0.2) 998px 978px, rgba(255, 255, 255, 0.2) 356px 1779px, rgba(255, 255, 255, 0.2) 1065px 1288px, rgba(255, 255, 255, 0.2) 959px 183px, rgba(255, 255, 255, 0.2) 762px 1230px, rgba(255, 255, 255, 0.2) 855px 1245px, rgba(255, 255, 255, 0.2) 1661px 443px, rgba(255, 255, 255, 0.2) 1233px 789px, rgba(255, 255, 255, 0.2) 852px 1785px, rgba(255, 255, 255, 0.2) 233px 599px, rgba(255, 255, 255, 0.2) 1879px 1169px, rgba(255, 255, 255, 0.2) 1822px 1261px, rgba(255, 255, 255, 0.2) 45px 1732px, rgba(255, 255, 255, 0.2) 1626px 809px, rgba(255, 255, 255, 0.2) 1309px 130px, rgba(255, 255, 255, 0.2) 816px 302px, rgba(255, 255, 255, 0.2) 1399px 11px, rgba(255, 255, 255, 0.2) 1155px 1936px, rgba(255, 255, 255, 0.2) 1747px 1764px, rgba(255, 255, 255, 0.2) 1646px 589px, rgba(255, 255, 255, 0.2) 949px 1253px, rgba(255, 255, 255, 0.2) 519px 62px, rgba(255, 255, 255, 0.2) 1727px 1366px, rgba(255, 255, 255, 0.2) 331px 1061px, rgba(255, 255, 255, 0.2) 1427px 494px, rgba(255, 255, 255, 0.2) 443px 1501px, rgba(255, 255, 255, 0.2) 1843px 1528px, rgba(255, 255, 255, 0.2) 45px 949px, rgba(255, 255, 255, 0.2) 1016px 1513px, rgba(255, 255, 255, 0.2) 1303px 927px, rgba(255, 255, 255, 0.2) 275px 1573px, rgba(255, 255, 255, 0.2) 314px 789px, rgba(255, 255, 255, 0.2) 1447px 1926px, rgba(255, 255, 255, 0.2) 293px 1625px, rgba(255, 255, 255, 0.2) 1361px 456px, rgba(255, 255, 255, 0.2) 819px 322px, rgba(255, 255, 255, 0.2) 1111px 125px, rgba(255, 255, 255, 0.2) 1746px 185px, rgba(255, 255, 255, 0.2) 592px 143px, rgba(255, 255, 255, 0.2) 768px 22px, rgba(255, 255, 255, 0.2) 1357px 546px, rgba(255, 255, 255, 0.2) 12px 128px, rgba(255, 255, 255, 0.2) 787px 1297px, rgba(255, 255, 255, 0.2) 793px 626px, rgba(255, 255, 255, 0.2) 1080px 1485px, rgba(255, 255, 255, 0.2) 1654px 467px, rgba(255, 255, 255, 0.2) 856px 285px, rgba(255, 255, 255, 0.2) 843px 721px, rgba(255, 255, 255, 0.2) 839px 1335px, rgba(255, 255, 255, 0.2) 1084px 112px, rgba(255, 255, 255, 0.2) 1422px 894px, rgba(255, 255, 255, 0.2) 1185px 1806px, rgba(255, 255, 255, 0.2) 1577px 598px, rgba(255, 255, 255, 0.2) 1590px 1361px, rgba(255, 255, 255, 0.2) 1072px 1407px, rgba(255, 255, 255, 0.2) 1803px 933px, rgba(255, 255, 255, 0.2) 1136px 124px, rgba(255, 255, 255, 0.2) 1184px 112px, rgba(255, 255, 255, 0.2) 833px 1385px, rgba(255, 255, 255, 0.2) 1910px 398px, rgba(255, 255, 255, 0.2) 1711px 1829px, rgba(255, 255, 255, 0.2) 1256px 3px, rgba(255, 255, 255, 0.2) 1310px 1278px, rgba(255, 255, 255, 0.2) 1471px 356px, rgba(255, 255, 255, 0.2) 1701px 720px, rgba(255, 255, 255, 0.2) 1619px 1817px, rgba(255, 255, 255, 0.2) 1242px 107px, rgba(255, 255, 255, 0.2) 759px 424px, rgba(255, 255, 255, 0.2) 571px 916px, rgba(255, 255, 255, 0.2) 843px 1836px, rgba(255, 255, 255, 0.2) 1172px 373px, rgba(255, 255, 255, 0.2) 376px 1288px, rgba(255, 255, 255, 0.2) 1647px 1216px, rgba(255, 255, 255, 0.2) 1728px 829px, rgba(255, 255, 255, 0.2) 889px 989px, rgba(255, 255, 255, 0.2) 390px 936px, rgba(255, 255, 255, 0.2) 1539px 797px, rgba(255, 255, 255, 0.2) 720px 404px, rgba(255, 255, 255, 0.2) 1749px 584px, rgba(255, 255, 255, 0.2) 1590px 1131px, rgba(255, 255, 255, 0.2) 45px 1717px, rgba(255, 255, 255, 0.2) 1459px 1547px, rgba(255, 255, 255, 0.2) 607px 847px, rgba(255, 255, 255, 0.2) 1613px 1056px, rgba(255, 255, 255, 0.2) 1152px 871px, rgba(255, 255, 255, 0.2) 240px 119px, rgba(255, 255, 255, 0.2) 1930px 207px, rgba(255, 255, 255, 0.2) 1869px 76px, rgba(255, 255, 255, 0.2) 606px 1605px, rgba(255, 255, 255, 0.2) 1739px 1799px, rgba(255, 255, 255, 0.2) 1624px 706px, rgba(255, 255, 255, 0.2) 823px 702px, rgba(255, 255, 255, 0.2) 1153px 1107px, rgba(255, 255, 255, 0.2) 686px 1111px, rgba(255, 255, 255, 0.2) 470px 1968px, rgba(255, 255, 255, 0.2) 825px 128px, rgba(255, 255, 255, 0.2) 1066px 1705px, rgba(255, 255, 255, 0.2) 995px 781px, rgba(255, 255, 255, 0.2) 1241px 191px, rgba(255, 255, 255, 0.2) 1682px 1760px, rgba(255, 255, 255, 0.2) 227px 1982px, rgba(255, 255, 255, 0.2) 978px 906px, rgba(255, 255, 255, 0.2) 1493px 64px, rgba(255, 255, 255, 0.2) 1475px 277px, rgba(255, 255, 255, 0.2) 288px 55px, rgba(255, 255, 255, 0.2) 1840px 232px, rgba(255, 255, 255, 0.2) 1795px 498px, rgba(255, 255, 255, 0.2) 468px 414px, rgba(255, 255, 255, 0.2) 117px 1665px, rgba(255, 255, 255, 0.2) 70px 690px, rgba(255, 255, 255, 0.2) 1091px 1913px, rgba(255, 255, 255, 0.2) 789px 1774px, rgba(255, 255, 255, 0.2) 343px 1307px, rgba(255, 255, 255, 0.2) 1984px 742px, rgba(255, 255, 255, 0.2) 405px 355px, rgba(255, 255, 255, 0.2) 1853px 1328px, rgba(255, 255, 255, 0.2) 751px 911px, rgba(255, 255, 255, 0.2) 1521px 146px, rgba(255, 255, 255, 0.2) 1119px 1203px, rgba(255, 255, 255, 0.2) 1367px 1478px, rgba(255, 255, 255, 0.2) 949px 1930px, rgba(255, 255, 255, 0.2) 1568px 750px, rgba(255, 255, 255, 0.2) 592px 529px, rgba(255, 255, 255, 0.2) 1039px 1722px, rgba(255, 255, 255, 0.2) 814px 1644px, rgba(255, 255, 255, 0.2) 1289px 751px, rgba(255, 255, 255, 0.2) 423px 1381px, rgba(255, 255, 255, 0.2) 1734px 1699px, rgba(255, 255, 255, 0.2) 1608px 641px, rgba(255, 255, 255, 0.2) 566px 1040px, rgba(255, 255, 255, 0.2) 1160px 1565px, rgba(255, 255, 255, 0.2) 691px 1543px, rgba(255, 255, 255, 0.2) 430px 67px, rgba(255, 255, 255, 0.2) 951px 1375px, rgba(255, 255, 255, 0.2) 1321px 1189px, rgba(255, 255, 255, 0.2) 1530px 1614px, rgba(255, 255, 255, 0.2) 972px 469px, rgba(255, 255, 255, 0.2) 555px 516px, rgba(255, 255, 255, 0.2) 1264px 958px, rgba(255, 255, 255, 0.2) 1259px 1783px, rgba(255, 255, 255, 0.2) 1614px 1436px, rgba(255, 255, 255, 0.2) 846px 263px, rgba(255, 255, 255, 0.2) 1970px 317px, rgba(255, 255, 255, 0.2) 787px 1456px, rgba(255, 255, 255, 0.2) 534px 579px, rgba(255, 255, 255, 0.2) 850px 922px, rgba(255, 255, 255, 0.2) 178px 636px, rgba(255, 255, 255, 0.2) 738px 1196px, rgba(255, 255, 255, 0.2) 1809px 406px, rgba(255, 255, 255, 0.2) 475px 1246px, rgba(255, 255, 255, 0.2) 515px 732px, rgba(255, 255, 255, 0.2) 108px 652px, rgba(255, 255, 255, 0.2) 275px 1753px, rgba(255, 255, 255, 0.2) 198px 135px, rgba(255, 255, 255, 0.2) 1325px 860px, rgba(255, 255, 255, 0.2) 1141px 243px, rgba(255, 255, 255, 0.2) 769px 1124px, rgba(255, 255, 255, 0.2) 516px 1462px, rgba(255, 255, 255, 0.2) 66px 990px, rgba(255, 255, 255, 0.2) 1228px 1785px, rgba(255, 255, 255, 0.2) 1834px 1662px, rgba(255, 255, 255, 0.2) 971px 637px, rgba(255, 255, 255, 0.2) 352px 407px, rgba(255, 255, 255, 0.2) 1894px 108px, rgba(255, 255, 255, 0.2) 109px 586px, rgba(255, 255, 255, 0.2) 560px 60px, rgba(255, 255, 255, 0.2) 514px 1351px, rgba(255, 255, 255, 0.2) 1978px 1786px, rgba(255, 255, 255, 0.2) 1504px 21px, rgba(255, 255, 255, 0.2) 501px 903px, rgba(255, 255, 255, 0.2) 1273px 711px, rgba(255, 255, 255, 0.2) 1406px 278px, rgba(255, 255, 255, 0.2) 1342px 504px, rgba(255, 255, 255, 0.2) 366px 122px, rgba(255, 255, 255, 0.2) 1663px 762px, rgba(255, 255, 255, 0.2) 1473px 1559px, rgba(255, 255, 255, 0.2) 1946px 1831px, rgba(255, 255, 255, 0.2) 1113px 1713px, rgba(255, 255, 255, 0.2) 1783px 385px, rgba(255, 255, 255, 0.2) 762px 746px, rgba(255, 255, 255, 0.2) 844px 836px, rgba(255, 255, 255, 0.2) 1656px 1052px, rgba(255, 255, 255, 0.2) 1132px 1548px, rgba(255, 255, 255, 0.2) 1257px 557px, rgba(255, 255, 255, 0.2) 501px 1793px, rgba(255, 255, 255, 0.2) 754px 288px, rgba(255, 255, 255, 0.2) 1386px 1657px, rgba(255, 255, 255, 0.2) 467px 1038px, rgba(255, 255, 255, 0.2) 1733px 370px, rgba(255, 255, 255, 0.2) 1123px 976px, rgba(255, 255, 255, 0.2) 1461px 1529px, rgba(255, 255, 255, 0.2) 1376px 359px, rgba(255, 255, 255, 0.2) 925px 1799px, rgba(255, 255, 255, 0.2) 438px 214px, rgba(255, 255, 255, 0.2) 1332px 1869px, rgba(255, 255, 255, 0.2) 81px 1683px, rgba(255, 255, 255, 0.2) 569px 951px, rgba(255, 255, 255, 0.2) 1908px 298px, rgba(255, 255, 255, 0.2) 756px 891px, rgba(255, 255, 255, 0.2) 1915px 1575px, rgba(255, 255, 255, 0.2) 243px 836px, rgba(255, 255, 255, 0.2) 1899px 422px, rgba(255, 255, 255, 0.2) 1396px 650px, rgba(255, 255, 255, 0.2) 1523px 1576px, rgba(255, 255, 255, 0.2) 803px 1300px, rgba(255, 255, 255, 0.2) 872px 1272px, rgba(255, 255, 255, 0.2) 1116px 320px, rgba(255, 255, 255, 0.2) 194px 137px, rgba(255, 255, 255, 0.2) 1483px 83px, rgba(255, 255, 255, 0.2) 1995px 970px, rgba(255, 255, 255, 0.2) 1050px 1970px, rgba(255, 255, 255, 0.2) 1744px 1754px, rgba(255, 255, 255, 0.2) 1996px 42px, rgba(255, 255, 255, 0.2) 985px 671px, rgba(255, 255, 255, 0.2) 85px 1802px, rgba(255, 255, 255, 0.2) 1446px 74px, rgba(255, 255, 255, 0.2) 654px 375px, rgba(255, 255, 255, 0.2) 430px 120px, rgba(255, 255, 255, 0.2) 295px 1731px, rgba(255, 255, 255, 0.2) 1501px 998px, rgba(255, 255, 255, 0.2) 911px 660px, rgba(255, 255, 255, 0.2) 1620px 1977px, rgba(255, 255, 255, 0.2) 1811px 1776px, rgba(255, 255, 255, 0.2) 1133px 1211px, rgba(255, 255, 255, 0.2) 1474px 1173px, rgba(255, 255, 255, 0.2) 1252px 1498px, rgba(255, 255, 255, 0.2) 1011px 1103px, rgba(255, 255, 255, 0.2) 435px 248px, rgba(255, 255, 255, 0.2) 1598px 1386px, rgba(255, 255, 255, 0.2) 1531px 1800px, rgba(255, 255, 255, 0.2) 1609px 1306px, rgba(255, 255, 255, 0.2) 1529px 916px, rgba(255, 255, 255, 0.2) 101px 165px, rgba(255, 255, 255, 0.2) 796px 776px, rgba(255, 255, 255, 0.2) 1083px 1790px, rgba(255, 255, 255, 0.2) 921px 366px, rgba(255, 255, 255, 0.2) 494px 129px, rgba(255, 255, 255, 0.2) 708px 425px, rgba(255, 255, 255, 0.2) 1703px 245px, rgba(255, 255, 255, 0.2) 303px 34px, rgba(255, 255, 255, 0.2) 229px 1022px, rgba(255, 255, 255, 0.2) 279px 1441px, rgba(255, 255, 255, 0.2) 398px 754px, rgba(255, 255, 255, 0.2) 1574px 548px, rgba(255, 255, 255, 0.2) 1615px 1011px, rgba(255, 255, 255, 0.2) 1432px 1954px, rgba(255, 255, 255, 0.2) 1102px 988px, rgba(255, 255, 255, 0.2) 414px 1306px, rgba(255, 255, 255, 0.2) 1864px 768px, rgba(255, 255, 255, 0.2) 1284px 314px, rgba(255, 255, 255, 0.2) 1674px 1974px, rgba(255, 255, 255, 0.2) 1815px 1908px, rgba(255, 255, 255, 0.2) 664px 725px, rgba(255, 255, 255, 0.2) 1272px 768px, rgba(255, 255, 255, 0.2) 1681px 1221px, rgba(255, 255, 255, 0.2) 1906px 684px, rgba(255, 255, 255, 0.2) 345px 479px, rgba(255, 255, 255, 0.2) 1768px 1197px, rgba(255, 255, 255, 0.2) 152px 398px, rgba(255, 255, 255, 0.2) 1569px 1861px, rgba(255, 255, 255, 0.2) 1973px 1766px, rgba(255, 255, 255, 0.2) 1926px 489px, rgba(255, 255, 255, 0.2) 718px 260px, rgba(255, 255, 255, 0.2) 772px 172px, rgba(255, 255, 255, 0.2) 1706px 1415px, rgba(255, 255, 255, 0.2) 1851px 175px, rgba(255, 255, 255, 0.2) 114px 599px, rgba(255, 255, 255, 0.2) 36px 798px, rgba(255, 255, 255, 0.2) 1172px 688px, rgba(255, 255, 255, 0.2) 1914px 831px, rgba(255, 255, 255, 0.2) 588px 812px, rgba(255, 255, 255, 0.2) 1154px 1467px, rgba(255, 255, 255, 0.2) 1191px 1164px, rgba(255, 255, 255, 0.2) 347px 230px, rgba(255, 255, 255, 0.2) 382px 1412px, rgba(255, 255, 255, 0.2) 552px 533px, rgba(255, 255, 255, 0.2) 1369px 344px, rgba(255, 255, 255, 0.2) 1628px 464px, rgba(255, 255, 255, 0.2) 881px 1704px, rgba(255, 255, 255, 0.2) 1206px 92px, rgba(255, 255, 255, 0.2) 1618px 1867px, rgba(255, 255, 255, 0.2) 533px 576px, rgba(255, 255, 255, 0.2) 1151px 1442px, rgba(255, 255, 255, 0.2) 1082px 340px, rgba(255, 255, 255, 0.2) 875px 872px, rgba(255, 255, 255, 0.2) 1551px 183px, rgba(255, 255, 255, 0.2) 1230px 1469px, rgba(255, 255, 255, 0.2) 21px 754px, rgba(255, 255, 255, 0.2) 46px 209px, rgba(255, 255, 255, 0.2) 34px 1939px, rgba(255, 255, 255, 0.2) 113px 1648px, rgba(255, 255, 255, 0.2) 478px 441px, rgba(255, 255, 255, 0.2) 784px 151px, rgba(255, 255, 255, 0.2) 1069px 1811px, rgba(255, 255, 255, 0.2) 277px 1717px, rgba(255, 255, 255, 0.2) 1154px 1667px, rgba(255, 255, 255, 0.2) 1818px 1539px, rgba(255, 255, 255, 0.2) 828px 1606px, rgba(255, 255, 255, 0.2) 897px 67px, rgba(255, 255, 255, 0.2) 397px 960px, rgba(255, 255, 255, 0.2) 751px 1003px, rgba(255, 255, 255, 0.2) 1098px 667px, rgba(255, 255, 255, 0.2) 75px 1939px, rgba(255, 255, 255, 0.2) 1111px 1739px, rgba(255, 255, 255, 0.2) 233px 733px, rgba(255, 255, 255, 0.2) 383px 1697px, rgba(255, 255, 255, 0.2) 435px 479px, rgba(255, 255, 255, 0.2) 1308px 1119px, rgba(255, 255, 255, 0.2) 792px 445px, rgba(255, 255, 255, 0.2) 826px 1693px, rgba(255, 255, 255, 0.2) 1516px 12px, rgba(255, 255, 255, 0.2) 475px 1252px, rgba(255, 255, 255, 0.2) 399px 1616px, rgba(255, 255, 255, 0.2) 1104px 433px, rgba(255, 255, 255, 0.2) 1385px 634px, rgba(255, 255, 255, 0.2) 848px 1601px, rgba(255, 255, 255, 0.2) 1255px 1491px, rgba(255, 255, 255, 0.2) 958px 1381px, rgba(255, 255, 255, 0.2) 30px 1728px, rgba(255, 255, 255, 0.2) 1496px 1358px, rgba(255, 255, 255, 0.2) 698px 220px, rgba(255, 255, 255, 0.2) 1217px 874px, rgba(255, 255, 255, 0.2) 1271px 1729px, rgba(255, 255, 255, 0.2) 987px 175px, rgba(255, 255, 255, 0.2) 1325px 659px, rgba(255, 255, 255, 0.2) 1010px 1665px, rgba(255, 255, 255, 0.2) 1419px 1031px, rgba(255, 255, 255, 0.2) 1083px 1228px, rgba(255, 255, 255, 0.2) 1610px 1537px, rgba(255, 255, 255, 0.2) 771px 816px, rgba(255, 255, 255, 0.2) 549px 301px, rgba(255, 255, 255, 0.2) 1044px 640px, rgba(255, 255, 255, 0.2) 153px 1581px, rgba(255, 255, 255, 0.2) 954px 1046px, rgba(255, 255, 255, 0.2) 1614px 1073px, rgba(255, 255, 255, 0.2) 1359px 509px, rgba(255, 255, 255, 0.2) 18px 1821px, rgba(255, 255, 255, 0.2) 74px 885px, rgba(255, 255, 255, 0.2) 575px 531px, rgba(255, 255, 255, 0.2) 635px 1235px, rgba(255, 255, 255, 0.2) 432px 574px, rgba(255, 255, 255, 0.2) 1678px 152px, rgba(255, 255, 255, 0.2) 1766px 1654px, rgba(255, 255, 255, 0.2) 139px 335px, rgba(255, 255, 255, 0.2) 741px 848px, rgba(255, 255, 255, 0.2) 342px 59px, rgba(255, 255, 255, 0.2) 1656px 1315px, rgba(255, 255, 255, 0.2) 1744px 112px, rgba(255, 255, 255, 0.2) 344px 475px, rgba(255, 255, 255, 0.2) 131px 619px, rgba(255, 255, 255, 0.2) 1833px 1731px, rgba(255, 255, 255, 0.2) 1952px 1408px, rgba(255, 255, 255, 0.2) 1909px 725px, rgba(255, 255, 255, 0.2) 1766px 487px, rgba(255, 255, 255, 0.2) 1451px 691px, rgba(255, 255, 255, 0.2) 579px 915px, rgba(255, 255, 255, 0.2) 403px 1137px, rgba(255, 255, 255, 0.2) 301px 598px, rgba(255, 255, 255, 0.2) 482px 1659px, rgba(255, 255, 255, 0.2) 802px 1907px, rgba(255, 255, 255, 0.2) 1626px 1590px, rgba(255, 255, 255, 0.2) 974px 1462px, rgba(255, 255, 255, 0.2) 994px 957px, rgba(255, 255, 255, 0.2) 1434px 237px, rgba(255, 255, 255, 0.2) 1224px 1411px, rgba(255, 255, 255, 0.2) 1234px 1183px, rgba(255, 255, 255, 0.2) 1461px 1346px, rgba(255, 255, 255, 0.2) 564px 829px, rgba(255, 255, 255, 0.2) 396px 319px, rgba(255, 255, 255, 0.2) 120px 1163px, rgba(255, 255, 255, 0.2) 196px 1475px, rgba(255, 255, 255, 0.2) 577px 1086px, rgba(255, 255, 255, 0.2) 1849px 994px, rgba(255, 255, 255, 0.2) 1560px 680px, rgba(255, 255, 255, 0.2) 1264px 244px, rgba(255, 255, 255, 0.2) 488px 572px, rgba(255, 255, 255, 0.2) 433px 87px, rgba(255, 255, 255, 0.2) 1202px 1777px, rgba(255, 255, 255, 0.2) 532px 1113px, rgba(255, 255, 255, 0.2) 1069px 1551px, rgba(255, 255, 255, 0.2) 1097px 1504px;"></div></div><div class="_starsContainer_1giao_91"><div class="_midStars_1giao_105" style="width: 2px; height: 2px; box-shadow: rgba(6, 182, 212, 0.4) 928px 293px, rgba(6, 182, 212, 0.4) 593px 719px, rgba(6, 182, 212, 0.4) 87px 630px, rgba(6, 182, 212, 0.4) 1286px 1006px, rgba(6, 182, 212, 0.4) 571px 1591px, rgba(6, 182, 212, 0.4) 444px 996px, rgba(6, 182, 212, 0.4) 1016px 532px, rgba(6, 182, 212, 0.4) 1308px 1767px, rgba(6, 182, 212, 0.4) 997px 1749px, rgba(6, 182, 212, 0.4) 1873px 76px, rgba(6, 182, 212, 0.4) 1572px 1824px, rgba(6, 182, 212, 0.4) 1939px 958px, rgba(6, 182, 212, 0.4) 724px 427px, rgba(6, 182, 212, 0.4) 1343px 1808px, rgba(6, 182, 212, 0.4) 151px 505px, rgba(6, 182, 212, 0.4) 707px 1303px, rgba(6, 182, 212, 0.4) 1576px 1274px, rgba(6, 182, 212, 0.4) 1281px 605px, rgba(6, 182, 212, 0.4) 736px 226px, rgba(6, 182, 212, 0.4) 1137px 1103px, rgba(6, 182, 212, 0.4) 834px 490px, rgba(6, 182, 212, 0.4) 1438px 1251px, rgba(6, 182, 212, 0.4) 963px 811px, rgba(6, 182, 212, 0.4) 647px 379px, rgba(6, 182, 212, 0.4) 964px 321px, rgba(6, 182, 212, 0.4) 314px 92px, rgba(6, 182, 212, 0.4) 295px 642px, rgba(6, 182, 212, 0.4) 1333px 273px, rgba(6, 182, 212, 0.4) 483px 1878px, rgba(6, 182, 212, 0.4) 979px 249px, rgba(6, 182, 212, 0.4) 805px 74px, rgba(6, 182, 212, 0.4) 491px 1265px, rgba(6, 182, 212, 0.4) 191px 1115px, rgba(6, 182, 212, 0.4) 1488px 1790px, rgba(6, 182, 212, 0.4) 1299px 1869px, rgba(6, 182, 212, 0.4) 432px 765px, rgba(6, 182, 212, 0.4) 1290px 1448px, rgba(6, 182, 212, 0.4) 1772px 572px, rgba(6, 182, 212, 0.4) 1848px 761px, rgba(6, 182, 212, 0.4) 1562px 243px, rgba(6, 182, 212, 0.4) 1685px 150px, rgba(6, 182, 212, 0.4) 1045px 1533px, rgba(6, 182, 212, 0.4) 24px 710px, rgba(6, 182, 212, 0.4) 1924px 1900px, rgba(6, 182, 212, 0.4) 1735px 323px, rgba(6, 182, 212, 0.4) 879px 147px, rgba(6, 182, 212, 0.4) 1136px 1249px, rgba(6, 182, 212, 0.4) 1841px 1453px, rgba(6, 182, 212, 0.4) 254px 1531px, rgba(6, 182, 212, 0.4) 1661px 175px, rgba(6, 182, 212, 0.4) 95px 1011px, rgba(6, 182, 212, 0.4) 1347px 1914px, rgba(6, 182, 212, 0.4) 1801px 678px, rgba(6, 182, 212, 0.4) 427px 334px, rgba(6, 182, 212, 0.4) 97px 597px, rgba(6, 182, 212, 0.4) 1172px 1491px, rgba(6, 182, 212, 0.4) 1477px 1425px, rgba(6, 182, 212, 0.4) 1013px 1055px, rgba(6, 182, 212, 0.4) 1817px 1468px, rgba(6, 182, 212, 0.4) 361px 51px, rgba(6, 182, 212, 0.4) 7px 1190px, rgba(6, 182, 212, 0.4) 1550px 905px, rgba(6, 182, 212, 0.4) 1539px 153px, rgba(6, 182, 212, 0.4) 1907px 530px, rgba(6, 182, 212, 0.4) 438px 1235px, rgba(6, 182, 212, 0.4) 1231px 1988px, rgba(6, 182, 212, 0.4) 1880px 1559px, rgba(6, 182, 212, 0.4) 666px 899px, rgba(6, 182, 212, 0.4) 1324px 1721px, rgba(6, 182, 212, 0.4) 1247px 396px, rgba(6, 182, 212, 0.4) 352px 4px, rgba(6, 182, 212, 0.4) 692px 232px, rgba(6, 182, 212, 0.4) 711px 183px, rgba(6, 182, 212, 0.4) 1970px 1703px, rgba(6, 182, 212, 0.4) 844px 1945px, rgba(6, 182, 212, 0.4) 1546px 1933px, rgba(6, 182, 212, 0.4) 1916px 1804px, rgba(6, 182, 212, 0.4) 1137px 1681px, rgba(6, 182, 212, 0.4) 1276px 1598px, rgba(6, 182, 212, 0.4) 372px 1332px, rgba(6, 182, 212, 0.4) 1147px 202px, rgba(6, 182, 212, 0.4) 305px 784px, rgba(6, 182, 212, 0.4) 482px 875px, rgba(6, 182, 212, 0.4) 1410px 1185px, rgba(6, 182, 212, 0.4) 503px 340px, rgba(6, 182, 212, 0.4) 924px 1929px, rgba(6, 182, 212, 0.4) 1971px 1934px, rgba(6, 182, 212, 0.4) 199px 1568px, rgba(6, 182, 212, 0.4) 1977px 755px, rgba(6, 182, 212, 0.4) 273px 1958px, rgba(6, 182, 212, 0.4) 823px 1373px, rgba(6, 182, 212, 0.4) 1192px 900px, rgba(6, 182, 212, 0.4) 528px 1003px, rgba(6, 182, 212, 0.4) 1828px 641px, rgba(6, 182, 212, 0.4) 1409px 293px, rgba(6, 182, 212, 0.4) 808px 402px, rgba(6, 182, 212, 0.4) 1358px 1027px, rgba(6, 182, 212, 0.4) 766px 1462px, rgba(6, 182, 212, 0.4) 179px 925px, rgba(6, 182, 212, 0.4) 724px 1925px, rgba(6, 182, 212, 0.4) 462px 332px, rgba(6, 182, 212, 0.4) 813px 1707px, rgba(6, 182, 212, 0.4) 1318px 1033px, rgba(6, 182, 212, 0.4) 1361px 825px, rgba(6, 182, 212, 0.4) 530px 1243px, rgba(6, 182, 212, 0.4) 485px 1466px, rgba(6, 182, 212, 0.4) 258px 326px, rgba(6, 182, 212, 0.4) 32px 1784px, rgba(6, 182, 212, 0.4) 1029px 1724px, rgba(6, 182, 212, 0.4) 673px 550px, rgba(6, 182, 212, 0.4) 29px 234px, rgba(6, 182, 212, 0.4) 411px 460px, rgba(6, 182, 212, 0.4) 1281px 649px, rgba(6, 182, 212, 0.4) 356px 1045px, rgba(6, 182, 212, 0.4) 1731px 10px, rgba(6, 182, 212, 0.4) 692px 1207px, rgba(6, 182, 212, 0.4) 1005px 569px, rgba(6, 182, 212, 0.4) 804px 679px, rgba(6, 182, 212, 0.4) 1209px 176px, rgba(6, 182, 212, 0.4) 1336px 557px, rgba(6, 182, 212, 0.4) 1027px 1011px, rgba(6, 182, 212, 0.4) 1713px 746px, rgba(6, 182, 212, 0.4) 73px 1740px, rgba(6, 182, 212, 0.4) 1386px 495px, rgba(6, 182, 212, 0.4) 541px 1645px, rgba(6, 182, 212, 0.4) 1563px 365px, rgba(6, 182, 212, 0.4) 481px 1994px, rgba(6, 182, 212, 0.4) 1429px 1995px, rgba(6, 182, 212, 0.4) 1265px 1855px, rgba(6, 182, 212, 0.4) 1462px 1498px, rgba(6, 182, 212, 0.4) 1758px 500px, rgba(6, 182, 212, 0.4) 675px 1211px, rgba(6, 182, 212, 0.4) 427px 270px, rgba(6, 182, 212, 0.4) 982px 1742px, rgba(6, 182, 212, 0.4) 833px 689px, rgba(6, 182, 212, 0.4) 1957px 1126px, rgba(6, 182, 212, 0.4) 1262px 976px, rgba(6, 182, 212, 0.4) 629px 1129px, rgba(6, 182, 212, 0.4) 17px 722px, rgba(6, 182, 212, 0.4) 7px 1965px, rgba(6, 182, 212, 0.4) 144px 1563px, rgba(6, 182, 212, 0.4) 510px 381px, rgba(6, 182, 212, 0.4) 1530px 959px, rgba(6, 182, 212, 0.4) 319px 1553px, rgba(6, 182, 212, 0.4) 1631px 1893px, rgba(6, 182, 212, 0.4) 262px 1159px, rgba(6, 182, 212, 0.4) 1466px 1303px, rgba(6, 182, 212, 0.4) 1892px 1598px, rgba(6, 182, 212, 0.4) 1454px 525px, rgba(6, 182, 212, 0.4) 1661px 1721px, rgba(6, 182, 212, 0.4) 1943px 1073px, rgba(6, 182, 212, 0.4) 571px 305px, rgba(6, 182, 212, 0.4) 761px 217px, rgba(6, 182, 212, 0.4) 1617px 814px, rgba(6, 182, 212, 0.4) 1830px 1972px, rgba(6, 182, 212, 0.4) 1761px 707px, rgba(6, 182, 212, 0.4) 146px 707px, rgba(6, 182, 212, 0.4) 1293px 1901px, rgba(6, 182, 212, 0.4) 1757px 378px, rgba(6, 182, 212, 0.4) 1524px 726px, rgba(6, 182, 212, 0.4) 1229px 1914px, rgba(6, 182, 212, 0.4) 738px 378px, rgba(6, 182, 212, 0.4) 1060px 594px, rgba(6, 182, 212, 0.4) 514px 663px, rgba(6, 182, 212, 0.4) 875px 1888px, rgba(6, 182, 212, 0.4) 1951px 124px, rgba(6, 182, 212, 0.4) 1733px 1551px, rgba(6, 182, 212, 0.4) 1980px 59px, rgba(6, 182, 212, 0.4) 627px 1542px, rgba(6, 182, 212, 0.4) 1577px 1422px, rgba(6, 182, 212, 0.4) 1482px 1532px, rgba(6, 182, 212, 0.4) 1804px 264px, rgba(6, 182, 212, 0.4) 1620px 98px, rgba(6, 182, 212, 0.4) 943px 929px, rgba(6, 182, 212, 0.4) 1280px 169px, rgba(6, 182, 212, 0.4) 961px 367px, rgba(6, 182, 212, 0.4) 274px 1874px, rgba(6, 182, 212, 0.4) 541px 1976px, rgba(6, 182, 212, 0.4) 1531px 224px, rgba(6, 182, 212, 0.4) 1155px 273px, rgba(6, 182, 212, 0.4) 3px 1606px, rgba(6, 182, 212, 0.4) 1728px 1811px, rgba(6, 182, 212, 0.4) 1897px 611px, rgba(6, 182, 212, 0.4) 185px 1407px, rgba(6, 182, 212, 0.4) 612px 47px, rgba(6, 182, 212, 0.4) 921px 1730px, rgba(6, 182, 212, 0.4) 1292px 1092px, rgba(6, 182, 212, 0.4) 1937px 775px, rgba(6, 182, 212, 0.4) 1575px 124px, rgba(6, 182, 212, 0.4) 1398px 197px, rgba(6, 182, 212, 0.4) 1233px 1069px, rgba(6, 182, 212, 0.4) 24px 1137px, rgba(6, 182, 212, 0.4) 1095px 1169px, rgba(6, 182, 212, 0.4) 758px 200px, rgba(6, 182, 212, 0.4) 401px 487px, rgba(6, 182, 212, 0.4) 774px 993px, rgba(6, 182, 212, 0.4) 937px 280px, rgba(6, 182, 212, 0.4) 1325px 277px, rgba(6, 182, 212, 0.4) 1135px 478px, rgba(6, 182, 212, 0.4) 1662px 393px, rgba(6, 182, 212, 0.4) 1998px 1452px, rgba(6, 182, 212, 0.4) 540px 1995px, rgba(6, 182, 212, 0.4) 1613px 1424px, rgba(6, 182, 212, 0.4) 1965px 319px, rgba(6, 182, 212, 0.4) 945px 70px, rgba(6, 182, 212, 0.4) 1498px 116px, rgba(6, 182, 212, 0.4) 1458px 0px, rgba(6, 182, 212, 0.4) 1877px 1823px, rgba(6, 182, 212, 0.4) 628px 1476px, rgba(6, 182, 212, 0.4) 1831px 1377px, rgba(6, 182, 212, 0.4) 1371px 1877px, rgba(6, 182, 212, 0.4) 1424px 50px, rgba(6, 182, 212, 0.4) 925px 389px, rgba(6, 182, 212, 0.4) 426px 649px, rgba(6, 182, 212, 0.4) 1734px 1833px, rgba(6, 182, 212, 0.4) 793px 1652px, rgba(6, 182, 212, 0.4) 187px 1156px, rgba(6, 182, 212, 0.4) 343px 1902px, rgba(6, 182, 212, 0.4) 1806px 1992px, rgba(6, 182, 212, 0.4) 1432px 796px, rgba(6, 182, 212, 0.4) 1605px 1972px, rgba(6, 182, 212, 0.4) 467px 784px, rgba(6, 182, 212, 0.4) 970px 581px, rgba(6, 182, 212, 0.4) 1300px 3px, rgba(6, 182, 212, 0.4) 551px 555px, rgba(6, 182, 212, 0.4) 1758px 783px, rgba(6, 182, 212, 0.4) 681px 1462px, rgba(6, 182, 212, 0.4) 1355px 210px, rgba(6, 182, 212, 0.4) 237px 1428px, rgba(6, 182, 212, 0.4) 1211px 1065px, rgba(6, 182, 212, 0.4) 356px 1946px, rgba(6, 182, 212, 0.4) 1815px 1976px, rgba(6, 182, 212, 0.4) 1626px 1861px, rgba(6, 182, 212, 0.4) 416px 1979px, rgba(6, 182, 212, 0.4) 1947px 1215px, rgba(6, 182, 212, 0.4) 567px 786px, rgba(6, 182, 212, 0.4) 423px 1013px, rgba(6, 182, 212, 0.4) 1379px 1599px, rgba(6, 182, 212, 0.4) 844px 670px, rgba(6, 182, 212, 0.4) 1064px 1812px, rgba(6, 182, 212, 0.4) 288px 1455px, rgba(6, 182, 212, 0.4) 76px 670px, rgba(6, 182, 212, 0.4) 139px 1757px, rgba(6, 182, 212, 0.4) 270px 468px, rgba(6, 182, 212, 0.4) 1943px 256px, rgba(6, 182, 212, 0.4) 471px 1094px, rgba(6, 182, 212, 0.4) 1109px 171px, rgba(6, 182, 212, 0.4) 695px 1097px, rgba(6, 182, 212, 0.4) 539px 1200px, rgba(6, 182, 212, 0.4) 558px 1989px;"></div></div><div class="_starsContainer_1giao_91" style="transform: scale(1.05);"><div class="_closeStars_1giao_113" style="width: 3px; height: 3px; box-shadow: rgba(255, 255, 255, 0.8) 1434px 902px, rgba(255, 255, 255, 0.8) 1093px 1998px, rgba(255, 255, 255, 0.8) 364px 456px, rgba(255, 255, 255, 0.8) 960px 270px, rgba(255, 255, 255, 0.8) 1700px 1778px, rgba(255, 255, 255, 0.8) 999px 513px, rgba(255, 255, 255, 0.8) 1617px 1729px, rgba(255, 255, 255, 0.8) 642px 666px, rgba(255, 255, 255, 0.8) 921px 848px, rgba(255, 255, 255, 0.8) 972px 1661px, rgba(255, 255, 255, 0.8) 1254px 1380px, rgba(255, 255, 255, 0.8) 927px 1561px, rgba(255, 255, 255, 0.8) 511px 954px, rgba(255, 255, 255, 0.8) 1007px 986px, rgba(255, 255, 255, 0.8) 352px 949px, rgba(255, 255, 255, 0.8) 1618px 1319px, rgba(255, 255, 255, 0.8) 1223px 369px, rgba(255, 255, 255, 0.8) 1607px 1973px, rgba(255, 255, 255, 0.8) 1057px 496px, rgba(255, 255, 255, 0.8) 1232px 1219px, rgba(255, 255, 255, 0.8) 1985px 879px, rgba(255, 255, 255, 0.8) 379px 180px, rgba(255, 255, 255, 0.8) 807px 1624px, rgba(255, 255, 255, 0.8) 1820px 1984px, rgba(255, 255, 255, 0.8) 1463px 1912px, rgba(255, 255, 255, 0.8) 470px 1160px, rgba(255, 255, 255, 0.8) 869px 104px, rgba(255, 255, 255, 0.8) 1530px 986px, rgba(255, 255, 255, 0.8) 198px 1867px, rgba(255, 255, 255, 0.8) 649px 1302px, rgba(255, 255, 255, 0.8) 342px 313px, rgba(255, 255, 255, 0.8) 69px 1796px, rgba(255, 255, 255, 0.8) 455px 488px, rgba(255, 255, 255, 0.8) 1225px 1554px, rgba(255, 255, 255, 0.8) 298px 1843px, rgba(255, 255, 255, 0.8) 253px 62px, rgba(255, 255, 255, 0.8) 51px 1194px, rgba(255, 255, 255, 0.8) 1366px 31px, rgba(255, 255, 255, 0.8) 1645px 522px, rgba(255, 255, 255, 0.8) 1980px 652px, rgba(255, 255, 255, 0.8) 487px 907px, rgba(255, 255, 255, 0.8) 1331px 1050px, rgba(255, 255, 255, 0.8) 835px 1180px, rgba(255, 255, 255, 0.8) 564px 935px, rgba(255, 255, 255, 0.8) 617px 1902px, rgba(255, 255, 255, 0.8) 1972px 1321px, rgba(255, 255, 255, 0.8) 1564px 952px, rgba(255, 255, 255, 0.8) 710px 1233px, rgba(255, 255, 255, 0.8) 1880px 420px, rgba(255, 255, 255, 0.8) 931px 320px, rgba(255, 255, 255, 0.8) 808px 742px, rgba(255, 255, 255, 0.8) 1345px 122px, rgba(255, 255, 255, 0.8) 20px 476px, rgba(255, 255, 255, 0.8) 1638px 486px, rgba(255, 255, 255, 0.8) 315px 770px, rgba(255, 255, 255, 0.8) 438px 293px, rgba(255, 255, 255, 0.8) 1406px 1811px, rgba(255, 255, 255, 0.8) 596px 1291px, rgba(255, 255, 255, 0.8) 1504px 353px, rgba(255, 255, 255, 0.8) 901px 875px, rgba(255, 255, 255, 0.8) 448px 1524px, rgba(255, 255, 255, 0.8) 1289px 595px, rgba(255, 255, 255, 0.8) 427px 347px, rgba(255, 255, 255, 0.8) 1123px 829px, rgba(255, 255, 255, 0.8) 168px 350px, rgba(255, 255, 255, 0.8) 1177px 356px, rgba(255, 255, 255, 0.8) 1911px 11px, rgba(255, 255, 255, 0.8) 884px 1242px, rgba(255, 255, 255, 0.8) 1578px 1001px, rgba(255, 255, 255, 0.8) 646px 620px, rgba(255, 255, 255, 0.8) 1817px 1620px, rgba(255, 255, 255, 0.8) 181px 298px, rgba(255, 255, 255, 0.8) 1239px 782px, rgba(255, 255, 255, 0.8) 1149px 157px, rgba(255, 255, 255, 0.8) 525px 1033px, rgba(255, 255, 255, 0.8) 991px 1251px, rgba(255, 255, 255, 0.8) 1450px 328px, rgba(255, 255, 255, 0.8) 634px 152px, rgba(255, 255, 255, 0.8) 1369px 1230px, rgba(255, 255, 255, 0.8) 1370px 1760px, rgba(255, 255, 255, 0.8) 185px 1876px, rgba(255, 255, 255, 0.8) 409px 892px, rgba(255, 255, 255, 0.8) 1620px 1295px, rgba(255, 255, 255, 0.8) 1018px 63px, rgba(255, 255, 255, 0.8) 1393px 1253px, rgba(255, 255, 255, 0.8) 1824px 406px, rgba(255, 255, 255, 0.8) 623px 618px, rgba(255, 255, 255, 0.8) 458px 645px, rgba(255, 255, 255, 0.8) 706px 606px, rgba(255, 255, 255, 0.8) 379px 1531px, rgba(255, 255, 255, 0.8) 1191px 887px, rgba(255, 255, 255, 0.8) 131px 422px, rgba(255, 255, 255, 0.8) 739px 234px, rgba(255, 255, 255, 0.8) 176px 1220px, rgba(255, 255, 255, 0.8) 1783px 1673px, rgba(255, 255, 255, 0.8) 1099px 370px, rgba(255, 255, 255, 0.8) 1067px 418px, rgba(255, 255, 255, 0.8) 580px 1761px, rgba(255, 255, 255, 0.8) 1905px 1385px, rgba(255, 255, 255, 0.8) 1942px 777px;"></div></div><div class="_shootingStarsContainer_1giao_126"><div class="_shootingStar_1giao_126" style="top: 71.2565%; left: 78.753%; width: 353.158px; height: 2px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.8) 0%, transparent 100%); animation-duration: 2.62722s; animation-delay: 8.38466s; --star-opacity: 0.4721258556927044; --travel-dist: 150vw; filter: drop-shadow(rgba(6, 182, 212, 0.8) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 33.4027%; left: 60.563%; width: 127.864px; height: 1px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.8) 0%, transparent 100%); animation-duration: 2.11695s; animation-delay: 4.95763s; --star-opacity: 0.45796112340566253; --travel-dist: 150vw; filter: drop-shadow(rgba(6, 182, 212, 0.8) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 13.4213%; left: 60.3711%; width: 298.367px; height: 1px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.8) 0%, transparent 100%); animation-duration: 2.18023s; animation-delay: 13.3429s; --star-opacity: 0.2619930782570543; --travel-dist: 150vw; filter: drop-shadow(rgba(6, 182, 212, 0.8) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 10.0665%; left: 82.5585%; width: 93.716px; height: 1px; background: linear-gradient(90deg, rgba(59, 130, 246, 0.6) 0%, transparent 100%); animation-duration: 2.37135s; animation-delay: 9.78693s; --star-opacity: 0.546627837717885; --travel-dist: 150vw; filter: drop-shadow(rgba(59, 130, 246, 0.6) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 5.94409%; left: 90.3189%; width: 142.93px; height: 1px; background: linear-gradient(90deg, rgba(59, 130, 246, 0.6) 0%, transparent 100%); animation-duration: 2.16382s; animation-delay: 14.483s; --star-opacity: 0.22467134530189; --travel-dist: 150vw; filter: drop-shadow(rgba(59, 130, 246, 0.6) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 29.6802%; left: 69.0289%; width: 134.996px; height: 1px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.8) 0%, transparent 100%); animation-duration: 2.63648s; animation-delay: 0.906831s; --star-opacity: 0.4478458407998699; --travel-dist: 150vw; filter: drop-shadow(rgba(6, 182, 212, 0.8) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 97.3848%; left: 60.1017%; width: 389.805px; height: 1px; background: linear-gradient(90deg, rgba(59, 130, 246, 0.6) 0%, transparent 100%); animation-duration: 1.31595s; animation-delay: 13.6422s; --star-opacity: 0.4879885913541714; --travel-dist: 150vw; filter: drop-shadow(rgba(59, 130, 246, 0.6) 0px 0px 5px);"></div><div class="_shootingStar_1giao_126" style="top: 16.0376%; left: 4.76526%; width: 72.4437px; height: 1px; background: linear-gradient(90deg, rgb(255, 255, 255) 0%, transparent 100%); animation-duration: 2.61454s; animation-delay: 14.7956s; --star-opacity: 0.2857453330935663; --travel-dist: 150vw; filter: drop-shadow(rgb(255, 255, 255) 0px 0px 5px);"></div></div></div><div class="_mouseAmbientGlow_1giao_70"></div><div class="_scrollFade_1giao_148" style="--scroll-blur: 0px;"></div></div><div class="_techBadge_1lvbd_99 _tech1_1lvbd_125"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" color="#E34F26" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(227, 79, 38);"><path d="M0 32l34.9 395.8L191.5 480l157.6-52.2L384 32H0zm308.2 127.9H124.4l4.1 49.4h175.6l-13.6 148.4-97.9 27v.3h-1.1l-98.7-27.3-6-75.8h47.7L138 320l53.5 14.5 53.7-14.5 6-62.2H84.3L71.5 112.2h241.1l-4.4 47.7z"></path></svg> HTML</div><div class="_techBadge_1lvbd_99 _tech2_1lvbd_126"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" color="#1572B6" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(21, 114, 182);"><path d="M0 32l34.9 395.8L192 480l157.1-52.2L384 32H0zm313.1 80l-4.8 47.3L193 208.6l-.3.1h111.5l-12.8 146.6-98.2 28.7-98.8-29.2-6.4-73.9h48.9l3.2 38.3 52.6 13.3 54.7-15.4 3.7-61.6-166.3-.5v-.1l-.2.1-3.6-46.3L193.1 162l6.5-2.7H76.7L70.9 112h242.2z"></path></svg> CSS</div><div class="_techBadge_1lvbd_99 _tech3_1lvbd_127"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" color="#F7DF1E" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(247, 223, 30);"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg> JS</div><div class="_techBadge_1lvbd_99 _tech4_1lvbd_128"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="#61DAFB" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(97, 218, 251);"><path d="M418.2 177.2c-5.4-1.8-10.8-3.5-16.2-5.1.9-3.7 1.7-7.4 2.5-11.1 12.3-59.6 4.2-107.5-23.1-123.3-26.3-15.1-69.2.6-112.6 38.4-4.3 3.7-8.5 7.6-12.5 11.5-2.7-2.6-5.5-5.2-8.3-7.7-45.5-40.4-91.1-57.4-118.4-41.5-26.2 15.2-34 60.3-23 116.7 1.1 5.6 2.3 11.1 3.7 16.7-6.4 1.8-12.7 3.8-18.6 5.9C38.3 196.2 0 225.4 0 255.6c0 31.2 40.8 62.5 96.3 81.5 4.5 1.5 9 3 13.6 4.3-1.5 6-2.8 11.9-4 18-10.5 55.5-2.3 99.5 23.9 114.6 27 15.6 72.4-.4 116.6-39.1 3.5-3.1 7-6.3 10.5-9.7 4.4 4.3 9 8.4 13.6 12.4 42.8 36.8 85.1 51.7 111.2 36.6 27-15.6 35.8-62.9 24.4-120.5-.9-4.4-1.9-8.9-3-13.5 3.2-.9 6.3-1.9 9.4-2.9 57.7-19.1 99.5-50 99.5-81.7 0-30.3-39.4-59.7-93.8-78.4zM282.9 92.3c37.2-32.4 71.9-45.1 87.7-36 16.9 9.7 23.4 48.9 12.8 100.4-.7 3.4-1.4 6.7-2.3 10-22.2-5-44.7-8.6-67.3-10.6-13-18.6-27.2-36.4-42.6-53.1 3.9-3.7 7.7-7.2 11.7-10.7zM167.2 307.5c5.1 8.7 10.3 17.4 15.8 25.9-15.6-1.7-31.1-4.2-46.4-7.5 4.4-14.4 9.9-29.3 16.3-44.5 4.6 8.8 9.3 17.5 14.3 26.1zm-30.3-120.3c14.4-3.2 29.7-5.8 45.6-7.8-5.3 8.3-10.5 16.8-15.4 25.4-4.9 8.5-9.7 17.2-14.2 26-6.3-14.9-11.6-29.5-16-43.6zm27.4 68.9c6.6-13.8 13.8-27.3 21.4-40.6s15.8-26.2 24.4-38.9c15-1.1 30.3-1.7 45.9-1.7s31 .6 45.9 1.7c8.5 12.6 16.6 25.5 24.3 38.7s14.9 26.7 21.7 40.4c-6.7 13.8-13.9 27.4-21.6 40.8-7.6 13.3-15.7 26.2-24.2 39-14.9 1.1-30.4 1.6-46.1 1.6s-30.9-.5-45.6-1.4c-8.7-12.7-16.9-25.7-24.6-39s-14.8-26.8-21.5-40.6zm180.6 51.2c5.1-8.8 9.9-17.7 14.6-26.7 6.4 14.5 12 29.2 16.9 44.3-15.5 3.5-31.2 6.2-47 8 5.4-8.4 10.5-17 15.5-25.6zm14.4-76.5c-4.7-8.8-9.5-17.6-14.5-26.2-4.9-8.5-10-16.9-15.3-25.2 16.1 2 31.5 4.7 45.9 8-4.6 14.8-10 29.2-16.1 43.4zM256.2 118.3c10.5 11.4 20.4 23.4 29.6 35.8-19.8-.9-39.7-.9-59.5 0 9.8-12.9 19.9-24.9 29.9-35.8zM140.2 57c16.8-9.8 54.1 4.2 93.4 39 2.5 2.2 5 4.6 7.6 7-15.5 16.7-29.8 34.5-42.9 53.1-22.6 2-45 5.5-67.2 10.4-1.3-5.1-2.4-10.3-3.5-15.5-9.4-48.4-3.2-84.9 12.6-94zm-24.5 263.6c-4.2-1.2-8.3-2.5-12.4-3.9-21.3-6.7-45.5-17.3-63-31.2-10.1-7-16.9-17.8-18.8-29.9 0-18.3 31.6-41.7 77.2-57.6 5.7-2 11.5-3.8 17.3-5.5 6.8 21.7 15 43 24.5 63.6-9.6 20.9-17.9 42.5-24.8 64.5zm116.6 98c-16.5 15.1-35.6 27.1-56.4 35.3-11.1 5.3-23.9 5.8-35.3 1.3-15.9-9.2-22.5-44.5-13.5-92 1.1-5.6 2.3-11.2 3.7-16.7 22.4 4.8 45 8.1 67.9 9.8 13.2 18.7 27.7 36.6 43.2 53.4-3.2 3.1-6.4 6.1-9.6 8.9zm24.5-24.3c-10.2-11-20.4-23.2-30.3-36.3 9.6.4 19.5.6 29.5.6 10.3 0 20.4-.2 30.4-.7-9.2 12.7-19.1 24.8-29.6 36.4zm130.7 30c-.9 12.2-6.9 23.6-16.5 31.3-15.9 9.2-49.8-2.8-86.4-34.2-4.2-3.6-8.4-7.5-12.7-11.5 15.3-16.9 29.4-34.8 42.2-53.6 22.9-1.9 45.7-5.4 68.2-10.5 1 4.1 1.9 8.2 2.7 12.2 4.9 21.6 5.7 44.1 2.5 66.3zm18.2-107.5c-2.8.9-5.6 1.8-8.5 2.6-7-21.8-15.6-43.1-25.5-63.8 9.6-20.4 17.7-41.4 24.5-62.9 5.2 1.5 10.2 3.1 15 4.7 46.6 16 79.3 39.8 79.3 58 0 19.6-34.9 44.9-84.8 61.4zm-149.7-15c25.3 0 45.8-20.5 45.8-45.8s-20.5-45.8-45.8-45.8c-25.3 0-45.8 20.5-45.8 45.8s20.5 45.8 45.8 45.8z"></path></svg> REACT</div><div class="_techBadge_1lvbd_99 _tech5_1lvbd_129"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" color="#777BB4" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(119, 123, 180);"><path d="M320 104.5c171.4 0 303.2 72.2 303.2 151.5S491.3 407.5 320 407.5c-171.4 0-303.2-72.2-303.2-151.5S148.7 104.5 320 104.5m0-16.8C143.3 87.7 0 163 0 256s143.3 168.3 320 168.3S640 349 640 256 496.7 87.7 320 87.7zM218.2 242.5c-7.9 40.5-35.8 36.3-70.1 36.3l13.7-70.6c38 0 63.8-4.1 56.4 34.3zM97.4 350.3h36.7l8.7-44.8c41.1 0 66.6 3 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7h-70.7L97.4 350.3zm185.7-213.6h36.5l-8.7 44.8c31.5 0 60.7-2.3 74.8 10.7 14.8 13.6 7.7 31-8.3 113.1h-37c15.4-79.4 18.3-86 12.7-92-5.4-5.8-17.7-4.6-47.4-4.6l-18.8 96.6h-36.5l32.7-168.6zM505 242.5c-8 41.1-36.7 36.3-70.1 36.3l13.7-70.6c38.2 0 63.8-4.1 56.4 34.3zM384.2 350.3H421l8.7-44.8c43.2 0 67.1 2.5 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7H417l-32.8 168.7z"></path></svg> PHP</div><div class="_techBadge_1lvbd_99 _tech6_1lvbd_130"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" color="#007396" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(0, 115, 150);"><path d="M277.74 312.9c9.8-6.7 23.4-12.5 23.4-12.5s-38.7 7-77.2 10.2c-47.1 3.9-97.7 4.7-123.1 1.3-60.1-8 33-30.1 33-30.1s-36.1-2.4-80.6 19c-52.5 25.4 130 37 224.5 12.1zm-85.4-32.1c-19-42.7-83.1-80.2 0-145.8C296 53.2 242.84 0 242.84 0c21.5 84.5-75.6 110.1-110.7 162.6-23.9 35.9 11.7 74.4 60.2 118.2zm114.6-176.2c.1 0-175.2 43.8-91.5 140.2 24.7 28.4-6.5 54-6.5 54s62.7-32.4 33.9-72.9c-26.9-37.8-47.5-56.6 64.1-121.3zm-6.1 270.5a12.19 12.19 0 0 1-2 2.6c128.3-33.7 81.1-118.9 19.8-97.3a17.33 17.33 0 0 0-8.2 6.3 70.45 70.45 0 0 1 11-3c31-6.5 75.5 41.5-20.6 91.4zM348 437.4s14.5 11.9-15.9 21.2c-57.9 17.5-240.8 22.8-291.6.7-18.3-7.9 16-19 26.8-21.3 11.2-2.4 17.7-2 17.7-2-20.3-14.3-131.3 28.1-56.4 40.2C232.84 509.4 401 461.3 348 437.4zM124.44 396c-78.7 22 47.9 67.4 148.1 24.5a185.89 185.89 0 0 1-28.2-13.8c-44.7 8.5-65.4 9.1-106 4.5-33.5-3.8-13.9-15.2-13.9-15.2zm179.8 97.2c-78.7 14.8-175.8 13.1-233.3 3.6 0-.1 11.8 9.7 72.4 13.6 92.2 5.9 233.8-3.3 237.1-46.9 0 0-6.4 16.5-76.2 29.7zM260.64 353c-59.2 11.4-93.5 11.1-136.8 6.6-33.5-3.5-11.6-19.7-11.6-19.7-86.8 28.8 48.2 61.4 169.5 25.9a60.37 60.37 0 0 1-21.1-12.8z"></path></svg> JAVA</div><div class="container _heroContent_1lvbd_43"><div class="_heroText_1lvbd_52"><div class="_premiumBadge_1lvbd_57 _animateSeq1_1lvbd_2"><span class="_pulseDot_1lvbd_24">●</span> DK STUDIO — DIGITAL DEVELOPMENT AGENCY</div><h1 class="_headline_1lvbd_71"><div class="_headlineLine_1lvbd_80 _animateSeq2_1lvbd_2">WE DESIGN.</div><div class="_headlineLine_1lvbd_80 _animateSeq3_1lvbd_2">WE CODE.</div><div class="_headlineLine_1lvbd_80 _animateSeq4_1lvbd_2"><span class="text-gradient-accent">WE BUILD DIGITAL EXPERIENCES.</span></div></h1><p class="_subtitle_1lvbd_84 _animateSeq5_1lvbd_2">Modern websites and digital solutions built for businesses, creators, gamers and brands. We merge cutting-edge technology with premium glassmorphic aesthetics.</p><div class="_heroButtons_1lvbd_92 _animateSeq6_1lvbd_2"><a class="_btn_pugd5_1 _primary_pugd5_18 " href="/contact" data-discover="true">START A PROJECT</a><a class="_btn_pugd5_1 _outline_pugd5_44 " href="/portfolio" data-discover="true">EXPLORE OUR WORK</a></div></div></div></section><section class="section _aboutSection_1lvbd_134" style="opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);"><div class="container _aboutGrid_1lvbd_140"><div class="_card_553px_1 "><div class="_content_553px_51"><h3 style="font-size: 2.5rem; margin-bottom: 1.5rem; font-family: var(--font-display); letter-spacing: -0.02em;">Redefining Digital Presence</h3><p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.2rem; line-height: 1.8;">DK Studio is a premium digital development studio focused on creating modern, fast, and visually stunning digital experiences.</p><p style="color: var(--text-muted); font-size: 1.2rem; line-height: 1.8;">We help individuals, creators, businesses, and gaming communities turn ideas into professional, high-performance web platforms built for the future.</p></div></div><div class="_aboutStats_1lvbd_147"><div class="_card_553px_1 _statCard_1lvbd_153"><div class="_content_553px_51"><div class="_statNumber_1lvbd_159">50+</div><div class="_statLabel_1lvbd_167">Projects Completed</div></div></div><div class="_card_553px_1 _statCard_1lvbd_153"><div class="_content_553px_51"><div class="_statNumber_1lvbd_159">15+</div><div class="_statLabel_1lvbd_167">Technologies</div></div></div><div class="_card_553px_1 _statCard_1lvbd_153"><div class="_content_553px_51"><div class="_statNumber_1lvbd_159">8</div><div class="_statLabel_1lvbd_167">Core Services</div></div></div><div class="_card_553px_1 _statCard_1lvbd_153"><div class="_content_553px_51"><div class="_statNumber_1lvbd_159">100%</div><div class="_statLabel_1lvbd_167">Client Satisfaction</div></div></div></div></div></section><section class="section" style="opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);"><div class="container"><div class="_sectionHeader_1lvbd_176"><h2 class="_sectionTitle_1lvbd_181">What We Do</h2><p class="_sectionSubtitle_1lvbd_187">From elegant landing pages to complex web applications, we deliver excellence.</p></div><div class="_servicesGrid_1lvbd_192"><div class="_card_553px_1 _servicePreviewCard_1lvbd_198"><div class="_content_553px_51"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code _serviceIcon_1lvbd_210" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg><h3 class="_serviceTitle_1lvbd_215">Website Development</h3><p class="_serviceDesc_1lvbd_220">Custom, fast, and responsive websites built with modern technologies.</p><div style="margin-top: auto; padding-top: 1.5rem;"><a class="_btn_pugd5_1 _outline_pugd5_44 " href="/services" data-discover="true" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; width: 100%;">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div><div class="_card_553px_1 _servicePreviewCard_1lvbd_198"><div class="_content_553px_51"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code _serviceIcon_1lvbd_210" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg><h3 class="_serviceTitle_1lvbd_215">Portfolio Websites</h3><p class="_serviceDesc_1lvbd_220">Showcase your work with a premium, animated portfolio.</p><div style="margin-top: auto; padding-top: 1.5rem;"><a class="_btn_pugd5_1 _outline_pugd5_44 " href="/services" data-discover="true" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; width: 100%;">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div><div class="_card_553px_1 _servicePreviewCard_1lvbd_198"><div class="_content_553px_51"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code _serviceIcon_1lvbd_210" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg><h3 class="_serviceTitle_1lvbd_215">Business Websites</h3><p class="_serviceDesc_1lvbd_220">Professional digital presence to grow your brand and reach customers.</p><div style="margin-top: auto; padding-top: 1.5rem;"><a class="_btn_pugd5_1 _outline_pugd5_44 " href="/services" data-discover="true" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; width: 100%;">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></div><div style="text-align: center; margin-top: 4rem;"><a class="_btn_pugd5_1 _glass_pugd5_72 " href="/services" data-discover="true" style="padding: 1rem 3rem;">VIEW ALL SERVICES</a></div></div></section><section class="section" style="background: rgba(2, 4, 10, 0.5); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);"><div class="container"><div class="_sectionHeader_1lvbd_176"><h2 class="_sectionTitle_1lvbd_181">Featured Work</h2><p class="_sectionSubtitle_1lvbd_187">A glimpse into our latest digital experiences.</p></div><div class="_projectsPreviewGrid_1lvbd_226"><div class="_projectPreviewCard_1lvbd_232"><div class="_browserBar_1lvbd_261"><div class="_browserDots_1lvbd_269"><div class="_dotRed_1lvbd_274"></div><div class="_dotYellow_1lvbd_274"></div><div class="_dotGreen_1lvbd_274"></div></div><div class="_browserUrl_1lvbd_279">darshil-portfolio.darshillprajapati97.workers.dev</div></div><div class="_projectPreviewImage_1lvbd_287"><img alt="Darshil Portfolio" loading="lazy" src="/images/projects/placeholder-1.svg"></div><div class="_projectPreviewContent_1lvbd_305"><h3>Darshil Portfolio</h3><p>A comprehensive personal portfolio showcasing skills, projects, and professional experience with mod...</p><a href="https://darshil-portfolio.darshillprajapati97.workers.dev/" class="_btn_pugd5_1 _outline_pugd5_44 " target="_blank" rel="noopener noreferrer" style="padding: 0.5rem 1rem; margin-top: 1.5rem;">VIEW PROJECT</a></div></div><div class="_projectPreviewCard_1lvbd_232"><div class="_browserBar_1lvbd_261"><div class="_browserDots_1lvbd_269"><div class="_dotRed_1lvbd_274"></div><div class="_dotYellow_1lvbd_274"></div><div class="_dotGreen_1lvbd_274"></div></div><div class="_browserUrl_1lvbd_279">darshilking208.github.io</div></div><div class="_projectPreviewImage_1lvbd_287"><img alt="Developer Portfolio" loading="lazy" src="/images/projects/placeholder-2.svg"></div><div class="_projectPreviewContent_1lvbd_305"><h3>Developer Portfolio</h3><p>A sleek, responsive developer portfolio template designed to highlight coding projects and technical...</p><a href="https://darshilking208.github.io/developer-portfolio/" class="_btn_pugd5_1 _outline_pugd5_44 " target="_blank" rel="noopener noreferrer" style="padding: 0.5rem 1rem; margin-top: 1.5rem;">VIEW PROJECT</a></div></div></div><div style="text-align: center; margin-top: 4rem;"><a class="_btn_pugd5_1 _primary_pugd5_18 " href="/portfolio" data-discover="true" style="padding: 1rem 3rem;">VIEW ALL PROJECTS</a></div></div></section><section class="_techStack_1lvbd_323" style="opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);"><div class="container"><div class="_techGrid_1lvbd_330"><div class="_techItem_1lvbd_337"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M0 32l34.9 395.8L191.5 480l157.6-52.2L384 32H0zm308.2 127.9H124.4l4.1 49.4h175.6l-13.6 148.4-97.9 27v.3h-1.1l-98.7-27.3-6-75.8h47.7L138 320l53.5 14.5 53.7-14.5 6-62.2H84.3L71.5 112.2h241.1l-4.4 47.7z"></path></svg><span>HTML5 / CSS3</span></div><div class="_techItem_1lvbd_337"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg><span>JavaScript</span></div><div class="_techItem_1lvbd_337"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M418.2 177.2c-5.4-1.8-10.8-3.5-16.2-5.1.9-3.7 1.7-7.4 2.5-11.1 12.3-59.6 4.2-107.5-23.1-123.3-26.3-15.1-69.2.6-112.6 38.4-4.3 3.7-8.5 7.6-12.5 11.5-2.7-2.6-5.5-5.2-8.3-7.7-45.5-40.4-91.1-57.4-118.4-41.5-26.2 15.2-34 60.3-23 116.7 1.1 5.6 2.3 11.1 3.7 16.7-6.4 1.8-12.7 3.8-18.6 5.9C38.3 196.2 0 225.4 0 255.6c0 31.2 40.8 62.5 96.3 81.5 4.5 1.5 9 3 13.6 4.3-1.5 6-2.8 11.9-4 18-10.5 55.5-2.3 99.5 23.9 114.6 27 15.6 72.4-.4 116.6-39.1 3.5-3.1 7-6.3 10.5-9.7 4.4 4.3 9 8.4 13.6 12.4 42.8 36.8 85.1 51.7 111.2 36.6 27-15.6 35.8-62.9 24.4-120.5-.9-4.4-1.9-8.9-3-13.5 3.2-.9 6.3-1.9 9.4-2.9 57.7-19.1 99.5-50 99.5-81.7 0-30.3-39.4-59.7-93.8-78.4zM282.9 92.3c37.2-32.4 71.9-45.1 87.7-36 16.9 9.7 23.4 48.9 12.8 100.4-.7 3.4-1.4 6.7-2.3 10-22.2-5-44.7-8.6-67.3-10.6-13-18.6-27.2-36.4-42.6-53.1 3.9-3.7 7.7-7.2 11.7-10.7zM167.2 307.5c5.1 8.7 10.3 17.4 15.8 25.9-15.6-1.7-31.1-4.2-46.4-7.5 4.4-14.4 9.9-29.3 16.3-44.5 4.6 8.8 9.3 17.5 14.3 26.1zm-30.3-120.3c14.4-3.2 29.7-5.8 45.6-7.8-5.3 8.3-10.5 16.8-15.4 25.4-4.9 8.5-9.7 17.2-14.2 26-6.3-14.9-11.6-29.5-16-43.6zm27.4 68.9c6.6-13.8 13.8-27.3 21.4-40.6s15.8-26.2 24.4-38.9c15-1.1 30.3-1.7 45.9-1.7s31 .6 45.9 1.7c8.5 12.6 16.6 25.5 24.3 38.7s14.9 26.7 21.7 40.4c-6.7 13.8-13.9 27.4-21.6 40.8-7.6 13.3-15.7 26.2-24.2 39-14.9 1.1-30.4 1.6-46.1 1.6s-30.9-.5-45.6-1.4c-8.7-12.7-16.9-25.7-24.6-39s-14.8-26.8-21.5-40.6zm180.6 51.2c5.1-8.8 9.9-17.7 14.6-26.7 6.4 14.5 12 29.2 16.9 44.3-15.5 3.5-31.2 6.2-47 8 5.4-8.4 10.5-17 15.5-25.6zm14.4-76.5c-4.7-8.8-9.5-17.6-14.5-26.2-4.9-8.5-10-16.9-15.3-25.2 16.1 2 31.5 4.7 45.9 8-4.6 14.8-10 29.2-16.1 43.4zM256.2 118.3c10.5 11.4 20.4 23.4 29.6 35.8-19.8-.9-39.7-.9-59.5 0 9.8-12.9 19.9-24.9 29.9-35.8zM140.2 57c16.8-9.8 54.1 4.2 93.4 39 2.5 2.2 5 4.6 7.6 7-15.5 16.7-29.8 34.5-42.9 53.1-22.6 2-45 5.5-67.2 10.4-1.3-5.1-2.4-10.3-3.5-15.5-9.4-48.4-3.2-84.9 12.6-94zm-24.5 263.6c-4.2-1.2-8.3-2.5-12.4-3.9-21.3-6.7-45.5-17.3-63-31.2-10.1-7-16.9-17.8-18.8-29.9 0-18.3 31.6-41.7 77.2-57.6 5.7-2 11.5-3.8 17.3-5.5 6.8 21.7 15 43 24.5 63.6-9.6 20.9-17.9 42.5-24.8 64.5zm116.6 98c-16.5 15.1-35.6 27.1-56.4 35.3-11.1 5.3-23.9 5.8-35.3 1.3-15.9-9.2-22.5-44.5-13.5-92 1.1-5.6 2.3-11.2 3.7-16.7 22.4 4.8 45 8.1 67.9 9.8 13.2 18.7 27.7 36.6 43.2 53.4-3.2 3.1-6.4 6.1-9.6 8.9zm24.5-24.3c-10.2-11-20.4-23.2-30.3-36.3 9.6.4 19.5.6 29.5.6 10.3 0 20.4-.2 30.4-.7-9.2 12.7-19.1 24.8-29.6 36.4zm130.7 30c-.9 12.2-6.9 23.6-16.5 31.3-15.9 9.2-49.8-2.8-86.4-34.2-4.2-3.6-8.4-7.5-12.7-11.5 15.3-16.9 29.4-34.8 42.2-53.6 22.9-1.9 45.7-5.4 68.2-10.5 1 4.1 1.9 8.2 2.7 12.2 4.9 21.6 5.7 44.1 2.5 66.3zm18.2-107.5c-2.8.9-5.6 1.8-8.5 2.6-7-21.8-15.6-43.1-25.5-63.8 9.6-20.4 17.7-41.4 24.5-62.9 5.2 1.5 10.2 3.1 15 4.7 46.6 16 79.3 39.8 79.3 58 0 19.6-34.9 44.9-84.8 61.4zm-149.7-15c25.3 0 45.8-20.5 45.8-45.8s-20.5-45.8-45.8-45.8c-25.3 0-45.8 20.5-45.8 45.8s20.5 45.8 45.8 45.8z"></path></svg><span>React / Next.js</span></div><div class="_techItem_1lvbd_337"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M224 508c-6.7 0-13.5-1.8-19.4-5.2l-61.7-36.5c-9.2-5.2-4.7-7-1.7-8 12.3-4.3 14.8-5.2 27.9-12.7 1.4-.8 3.2-.5 4.6.4l47.4 28.1c1.7 1 4.1 1 5.7 0l184.7-106.6c1.7-1 2.8-3 2.8-5V149.3c0-2.1-1.1-4-2.9-5.1L226.8 37.7c-1.7-1-4-1-5.7 0L36.6 144.3c-1.8 1-2.9 3-2.9 5.1v213.1c0 2 1.1 4 2.9 4.9l50.6 29.2c27.5 13.7 44.3-2.4 44.3-18.7V167.5c0-3 2.4-5.3 5.4-5.3h23.4c2.9 0 5.4 2.3 5.4 5.3V378c0 36.6-20 57.6-54.7 57.6-10.7 0-19.1 0-42.5-11.6l-48.4-27.9C8.1 389.2.7 376.3.7 362.4V149.3c0-13.8 7.4-26.8 19.4-33.7L204.6 9c11.7-6.6 27.2-6.6 38.8 0l184.7 106.7c12 6.9 19.4 19.8 19.4 33.7v213.1c0 13.8-7.4 26.7-19.4 33.7L243.4 502.8c-5.9 3.4-12.6 5.2-19.4 5.2zm149.1-210.1c0-39.9-27-50.5-83.7-58-57.4-7.6-63.2-11.5-63.2-24.9 0-11.1 4.9-25.9 47.4-25.9 37.9 0 51.9 8.2 57.7 33.8.5 2.4 2.7 4.2 5.2 4.2h24c1.5 0 2.9-.6 3.9-1.7s1.5-2.6 1.4-4.1c-3.7-44.1-33-64.6-92.2-64.6-52.7 0-84.1 22.2-84.1 59.5 0 40.4 31.3 51.6 81.8 56.6 60.5 5.9 65.2 14.8 65.2 26.7 0 20.6-16.6 29.4-55.5 29.4-48.9 0-59.6-12.3-63.2-36.6-.4-2.6-2.6-4.5-5.3-4.5h-23.9c-3 0-5.3 2.4-5.3 5.3 0 31.1 16.9 68.2 97.8 68.2 58.4-.1 92-23.2 92-63.4z"></path></svg><span>Node.js</span></div><div class="_techItem_1lvbd_337"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M448 73.143v45.714C448 159.143 347.667 192 224 192S0 159.143 0 118.857V73.143C0 32.857 100.333 0 224 0s224 32.857 224 73.143zM448 176v102.857C448 319.143 347.667 352 224 352S0 319.143 0 278.857V176c48.125 33.143 136.208 48.572 224 48.572S399.874 209.143 448 176zm0 160v102.857C448 479.143 347.667 512 224 512S0 479.143 0 438.857V336c48.125 33.143 136.208 48.572 224 48.572S399.874 369.143 448 336z"></path></svg><span>MySQL / DB</span></div><div class="_techItem_1lvbd_337"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 496 512" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg><span>GitHub</span></div></div></div></section><section class="section" style="opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);"><div class="container"><div class="_sectionHeader_1lvbd_176"><h2 class="_sectionTitle_1lvbd_181">Why Choose DK Studio</h2><p class="_sectionSubtitle_1lvbd_187">We don't just build websites, we craft digital masterpieces.</p></div><div class="_servicesGrid_1lvbd_192"><div class="_card_553px_1 _whyCard_1lvbd_198"><div class="_content_553px_51"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-big _serviceIcon_1lvbd_210" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg><h3 class="_serviceTitle_1lvbd_215">Premium Design</h3><p class="_serviceDesc_1lvbd_220">We don't do boring. Every website we build features modern aesthetics, immersive animations, and high-end glassmorphic UI.</p></div></div><div class="_card_553px_1 _whyCard_1lvbd_198"><div class="_content_553px_51"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-big _serviceIcon_1lvbd_210" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg><h3 class="_serviceTitle_1lvbd_215">Blazing Fast</h3><p class="_serviceDesc_1lvbd_220">Optimized for speed and SEO. We ensure your website loads instantly on any device and network without compromising quality.</p></div></div><div class="_card_553px_1 _whyCard_1lvbd_198"><div class="_content_553px_51"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-big _serviceIcon_1lvbd_210" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg><h3 class="_serviceTitle_1lvbd_215">End-to-End Support</h3><p class="_serviceDesc_1lvbd_220">From planning to deployment and maintenance, we are with you every step of the way to guarantee success.</p></div></div></div></div></section><section class="_finalCtaSection_1lvbd_353" style="opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);"><div class="container"><div class="_card_553px_1 _ctaCard_1lvbd_357"><div class="_content_553px_51"><div class="_ctaGlow_1lvbd_366"></div><h2 class="_ctaTitle_1lvbd_384">READY TO BUILD<br><span class="text-gradient-accent">SOMETHING GREAT?</span></h2><p class="_ctaDesc_1lvbd_393">Let's collaborate to bring your vision to life with world-class design and engineering.</p><div class="_ctaButtons_1lvbd_402"><a class="_btn_pugd5_1 _primary_pugd5_18 " href="/contact" data-discover="true" style="padding: 1.2rem 3rem; font-size: 1.1rem;">START A PROJECT</a><a class="_btn_pugd5_1 _outline_pugd5_44 " href="/contact" data-discover="true" style="padding: 1.2rem 3rem; font-size: 1.1rem;">CONTACT DK STUDIO</a></div></div></div></div></section></div></main></div></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  
+
+</body></html>
