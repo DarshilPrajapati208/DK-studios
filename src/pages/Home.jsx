@@ -68,6 +68,7 @@ const Home = () => {
             <div className={`${styles.heroButtons} ${mounted ? styles.animateSeq6 : ''}`}>
               <Button variant="primary" to="/contact">START A PROJECT</Button>
               <Button variant="outline" to="/portfolio">EXPLORE OUR WORK</Button>
+              <Button variant="outline" to="/2">DK SHOPPING</Button>
             </div>
           </div>
         </div>
