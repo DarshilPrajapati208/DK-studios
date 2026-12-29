@@ -4,9 +4,9 @@ export const projects = [
     name: "Darshil Portfolio",
     description: "A comprehensive personal portfolio showcasing skills, projects, and professional experience with modern web technologies.",
     github: "https://github.com/Darshilking208/darshil-portfolio",
-    live: "https://darshil-portfolio.darshillprajapati97.workers.dev/",
+    live: "https://darshilking208.github.io/darshil-portfolio/",
     image: "/images/projects/Placeholder-1.png",
-    technologies: ["React", "CSS", "Cloudflare Workers"],
+    technologies: ["HTML5", "CSS", "JavaScript", "GitHub Pages"],
     category: "Portfolio",
     featured: true
   },
