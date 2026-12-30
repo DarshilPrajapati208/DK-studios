@@ -11,7 +11,7 @@ export const siteSettings = {
 
   socials: {
     instagram: "https://instagram.com/dkstudio.dev.in",
-    github: "https://github.com/Darshilking208",
+    github: "https://github.com/DarshilPrajapati208",
     discord: "https://discord.gg/your-discord-invite" // Configurable
   },
 
